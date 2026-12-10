@@ -130,6 +130,15 @@
       html[data-view="study"] #app { max-width: 1040px; }
       html[data-view="mood"] #app { max-width: 620px; }
 
+      /* Safari는 100vh를 주소창·툴바 뒤까지 포함해 계산합니다.
+         그대로 두면 화면이 툴바 뒤로 100px 넘게 길어져, 그만큼 PASS·STOP이 길쭉해지고
+         옐로카드·마무리 버튼이 툴바 뒤(화면 밖)로 밀렸습니다. 실제 보이는 높이(dvh) 기준으로 바꿉니다. */
+      body.min-h-screen,
+      #app {
+        min-height: 100svh;
+        min-height: 100dvh;
+      }
+
       /* iPad Safari는 min-h-[100svh] + flex-basis:0% 조합에서 이 영역 높이를 0으로 접어
          PASS·STOP이 옐로카드·마무리 버튼 위를 덮었습니다. 화면 높이만 최소로 보장하고
          내용만큼 자연스럽게 늘어나도록 바꿉니다. */
