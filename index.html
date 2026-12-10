@@ -130,20 +130,32 @@
       html[data-view="study"] #app { max-width: 1040px; }
       html[data-view="mood"] #app { max-width: 620px; }
 
+      /* iPad Safari는 min-h-[100svh] + flex-basis:0% 조합에서 이 영역 높이를 0으로 접어
+         PASS·STOP이 옐로카드·마무리 버튼 위를 덮었습니다. 화면 높이만 최소로 보장하고
+         내용만큼 자연스럽게 늘어나도록 바꿉니다. */
       html[data-view="study"] #view-study {
         padding: 16px 20px 18px;
+        min-height: 100svh;
+        min-height: 100dvh;
+        height: auto;
       }
       #view-study header h1 { font-size: 24px; }
 
-      /* PASS(왼쪽) · STOP(오른쪽) 나란히 */
+      /* PASS(왼쪽) · STOP(오른쪽) 나란히
+         flex-basis를 0%로 두지 않고(flex: 1 0 auto) 내용 높이 밑으로 줄지 않게 합니다. */
       #study-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
         align-items: stretch;
+        flex: 1 0 auto;
+        min-height: 0;
+        height: auto;
       }
       #study-actions > button {
-        min-height: 260px;
+        flex: none;
+        min-height: clamp(200px, 42dvh, 340px);
+        height: 100%;
         border-radius: 34px;
         padding: 28px;
       }
@@ -174,6 +186,15 @@
         font-size: 17px;
       }
 
+      /* 옐로카드·마무리 줄은 줄어들지도, PASS·STOP 뒤로 밀리지도 않게 고정 */
+      #yellow-card-row,
+      #complete-row {
+        flex-shrink: 0;
+        flex-grow: 0;
+        position: relative;
+        z-index: 1;
+      }
+
       /* ── 마음 선택 화면 ── */
       /* 스티커 3×3이 가로 화면 한 판에 들어오도록 폭·여백을 압축 */
       #view-mood { padding: 14px 20px; }
@@ -198,6 +219,25 @@
         align-self: flex-start;
         margin-bottom: 10px;
       }
+    }
+
+    /* Safari 주소창이 남아 있는 낮은 가로 화면(1024×660 등):
+       글씨·여백을 한 단계 줄여 PASS·STOP·옐로카드·마무리 버튼이 한 화면에 모두 들어오게 합니다. */
+    @media (min-width: 820px) and (orientation: landscape) and (max-height: 700px) {
+      html[data-view="study"] #view-study { padding: 12px 20px 14px; }
+      #view-study header { margin-bottom: 8px; }
+      #view-study header h1 { font-size: 21px; }
+      #study-actions > button { padding: 20px; border-radius: 30px; }
+      #study-actions .study-main-title { font-size: 64px; }
+      #study-actions .study-main-sub { font-size: 18px; margin-top: 10px; }
+      #btn-yellow-card { padding: 15px 24px; border-radius: 22px; }
+      #btn-yellow-card .yc-emoji { font-size: 36px; }
+      #btn-yellow-card .yc-title { font-size: 21px; }
+      #btn-yellow-card .yc-hint { font-size: 13.5px; }
+      #btn-yellow-card .yc-count { font-size: 18px; padding: 7px 15px; }
+      #btn-complete-normal { padding-top: 15px; padding-bottom: 15px; font-size: 16px; }
+      #yellow-card-row { margin-top: 10px; }
+      #complete-row { margin-top: 8px; }
     }
   </style>
 </head>
@@ -262,7 +302,7 @@
       </div>
 
       <!-- 아빠 옐로카드 (2장이면 오늘 공부 바로 스탑) -->
-      <div class="mt-3 shrink-0">
+      <div id="yellow-card-row" class="mt-3 shrink-0">
         <button id="btn-yellow-card" class="btn-press w-full flex items-center justify-between gap-2 px-4 py-3 rounded-[20px] bg-[#FFD84D] border border-[#F0C000] shadow-toss text-left" aria-describedby="yellow-card-hint">
           <span class="flex items-center gap-2.5 min-w-0">
             <span class="yc-emoji text-[22px] leading-none shrink-0">🟨</span>
@@ -276,7 +316,7 @@
       </div>
 
       <!-- Subtle Secondary Complete Button at bottom -->
-      <div class="mt-2.5 pt-1 shrink-0">
+      <div id="complete-row" class="mt-2.5 pt-1 shrink-0">
         <button id="btn-complete-normal" class="btn-press w-full py-3.5 rounded-[18px] bg-white text-toss-sub font-bold text-[15px] shadow-toss border border-toss-border/60">
           오늘 공부 기분 좋게 마무리
         </button>
