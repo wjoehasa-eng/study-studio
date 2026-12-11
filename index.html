@@ -248,6 +248,595 @@
       #yellow-card-row { margin-top: 10px; }
       #complete-row { margin-top: 8px; }
     }
+
+    /* =====================================================================
+       STUDY STUDIO V2 — 추가 UI · 연출 · 쿨다운 · 하이파이브 스타일
+    ===================================================================== */
+    /* 옐로카드 1장 시각적 잔상 (앰버 틴트 + 화면 테두리 경고 빛) */
+    body.ss-yellow-tint {
+      background-color: #FFF8E1;
+      transition: background-color 0.35s ease;
+    }
+    body.ss-yellow-tint::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 44;
+      box-shadow: inset 0 0 0 6px rgba(255, 196, 0, 0.72), inset 0 0 36px rgba(255, 193, 7, 0.28);
+    }
+
+    /* 상단 보조 칩 버튼 (소리, 3분 휴식) */
+    .ss-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ss-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #4E5968;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(229, 232, 235, 0.85);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+    }
+    .ss-chip-btn.is-muted {
+      color: #8B95A1;
+      background: #F2F4F6;
+    }
+
+    /* 메인 화면 복수전(게임 완성) 알림 칩 */
+    .ss-revenge-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #EEF4FF 0%, #F3EEFF 100%);
+      border: 1.5px solid #C9D8FF;
+      color: #1B4FD8;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(49, 130, 246, 0.08);
+      cursor: pointer;
+    }
+    .ss-revenge-chip .ss-rev-badge {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* 오늘의 블록(별) 바 */
+    .ss-blocks-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      margin-bottom: 8px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .ss-blocks-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4E5968;
+      white-space: nowrap;
+    }
+    .ss-blocks-slots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .ss-block-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 2px dashed #D1D6DB;
+      background: #F9FAFB;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #B0B8C1;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .ss-block-slot.is-star {
+      border-style: solid;
+      border-color: #FFCA28;
+      background: #FFF8DC;
+      color: #F59E0B;
+      transform: scale(1.04);
+    }
+    .ss-block-slot.is-boss {
+      border-style: solid;
+      border-color: #8B5CF6;
+      background: #F3E8FF;
+      color: #6D28D9;
+      transform: scale(1.04);
+    }
+    @keyframes slotPop {
+      0% { transform: scale(0.8); }
+      55% { transform: scale(1.22); }
+      100% { transform: scale(1.04); }
+    }
+    .ss-slot-pop {
+      animation: slotPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    /* 잡은 보스 도감 칩 트레이 */
+    .ss-boss-tray {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(49, 130, 246, 0.18);
+      overflow-x: auto;
+    }
+    .ss-boss-tray-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #3182F6;
+      white-space: nowrap;
+      padding-right: 2px;
+    }
+    .ss-boss-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: #E8F3FF;
+      color: #1B64DA;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(49, 130, 246, 0.22);
+      cursor: pointer;
+    }
+    .ss-boss-chip.has-photo {
+      background: #E6F9F0;
+      color: #008A4F;
+      border-color: rgba(0, 196, 113, 0.28);
+    }
+
+    /* STOP 1초 꾹 누르기 게이지 */
+    #btn-stop {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    .ss-stop-hold-fill {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 0%;
+      background: rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      transition: none;
+    }
+    .ss-stop-hold-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ss-stop-hold-bar-inner {
+      width: 0%;
+      height: 100%;
+      border-radius: 9999px;
+      background: #FFFFFF;
+    }
+    .ss-stop-hold-pill {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.16);
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #btn-stop .study-main-title,
+    #btn-stop .study-main-sub {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* PASS 0.8초 보스 포획 연출 */
+    #boss-capture-fx {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #boss-capture-fx.hidden { display: none; }
+    .ss-capture-bubble {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+      border-radius: 28px;
+      background: rgba(25, 31, 40, 0.92);
+      color: #FFFFFF;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+      animation: bossCatchPop 0.88s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+    .ss-capture-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #8CC0FF 0%, #3182F6 60%, #1B64DA 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 0 0 8px rgba(49, 130, 246, 0.28);
+      animation: orbSuck 0.72s ease-in-out;
+    }
+    @keyframes bossCatchPop {
+      0% { opacity: 0; transform: scale(0.65) translateY(16px); }
+      22% { opacity: 1; transform: scale(1.06) translateY(0); }
+      78% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.88) translateY(-18px); }
+    }
+    @keyframes orbSuck {
+      0% { transform: scale(1.25) rotate(-14deg); }
+      45% { transform: scale(0.86) rotate(12deg); }
+      75% { transform: scale(1.08) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* PASS 직후 하단 6초 미니 사진 추가 바 */
+    #pass-quick-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 58;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #191F28;
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+    #pass-quick-bar.hidden { display: none; }
+    .ss-quick-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      background: #3182F6;
+      width: 100%;
+    }
+    .ss-quick-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .ss-quick-cta {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+    }
+    .ss-quick-close {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #D1D6DB;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 기분 스티커 캐릭터 카메오 */
+    #sticker-cameo {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 65;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: cameoPop 1.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    #sticker-cameo.hidden { display: none; }
+    .ss-cameo-speech {
+      background: #191F28;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      margin-bottom: 5px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      white-space: nowrap;
+    }
+    .ss-cameo-media {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 2px solid #E5E8EB;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+    .ss-cameo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @keyframes cameoPop {
+      0% { opacity: 0; transform: translateY(34px) scale(0.75) rotate(-8deg); }
+      18% { opacity: 1; transform: translateY(0) scale(1.06) rotate(4deg); }
+      32% { transform: translateY(-4px) scale(1) rotate(-3deg); }
+      78% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(24px) scale(0.85) rotate(6deg); }
+    }
+
+    /* 옐로카드 배너 내부 실행 취소 버튼 */
+    #yellow-banner { pointer-events: none; }
+    #yellow-banner-inner { pointer-events: auto; }
+    .ss-yc-undo-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(61, 46, 0, 0.14);
+      color: #3D2E00;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid rgba(61, 46, 0, 0.22);
+      cursor: pointer;
+    }
+
+    /* 풀스크린 오버레이 공통 (호흡 쿨다운 · 3분 휴식 · 하이파이브) */
+    .ss-fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(160deg, #F0F5FF 0%, #F7F9FC 55%, #FFF6EE 100%);
+    }
+    .ss-fullscreen-overlay.hidden { display: none; }
+    .ss-overlay-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(25, 31, 40, 0.10);
+    }
+
+    /* 20초 호흡 쿨다운 원형 가이드 */
+    .ss-breath-stage {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ss-breath-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(49, 130, 246, 0.22) 0%, rgba(49, 130, 246, 0.05) 70%);
+      transition: transform 4s ease-in-out;
+      transform: scale(0.72);
+    }
+    .ss-breath-ring.inhale { transform: scale(1.12); }
+    .ss-breath-ring.exhale { transform: scale(0.72); }
+    .ss-breath-core {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4E9BFF 0%, #3182F6 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(49, 130, 246, 0.28);
+      transition: transform 4s ease-in-out, background 0.8s ease;
+      transform: scale(0.84);
+    }
+    .ss-breath-core.inhale {
+      transform: scale(1.14);
+      background: linear-gradient(135deg, #38BDF8 0%, #3182F6 100%);
+    }
+    .ss-breath-core.exhale {
+      transform: scale(0.84);
+      background: linear-gradient(135deg, #6EE7B7 0%, #10B981 100%);
+    }
+    .ss-water-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #F2F7FF;
+      color: #1E3A8A;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* 양손 하이파이브 시작 의식 */
+    .ss-hf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 14px;
+    }
+    .ss-hf-pad {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      border-radius: 24px;
+      padding: 22px 12px;
+      border: 2.5px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ss-hf-pad.is-dad.is-active {
+      border-style: solid;
+      border-color: #3182F6;
+      background: #E8F3FF;
+      transform: scale(0.96);
+      box-shadow: 0 0 0 6px rgba(49, 130, 246, 0.16);
+    }
+    .ss-hf-pad.is-kid.is-active {
+      border-style: solid;
+      border-color: #00C471;
+      background: #E6F9F0;
+      transform: scale(0.96);
+      box-shadow: 0 0 0 6px rgba(0, 196, 113, 0.16);
+    }
+    .ss-hf-palm {
+      font-size: 50px;
+      line-height: 1;
+    }
+    .ss-hf-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: #E5E8EB;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .ss-hf-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #3182F6 0%, #00C471 100%);
+    }
+
+    /* 3분 휴식 타이머 */
+    .ss-rest-clock {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #191F28;
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+
+    /* 컨페티 캔버스 */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 85;
+    }
+
+    /* 아빠 설정 토글 행 */
+    .ss-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid rgba(229, 232, 235, 0.75);
+    }
+
+    /* 아이패드 가로 모드에서 새 콤팩트 요소들도 깔끔하게 맞추기 */
+    @media (min-width: 820px) and (orientation: landscape) {
+      #study-blocks-bar { padding: 7px 14px; margin-bottom: 8px; }
+      .ss-block-slot { width: 32px; height: 32px; font-size: 16px; }
+      #revenge-game-chip { padding: 7px 14px; margin-bottom: 8px; }
+      #session-boss-tray { margin-top: 8px; padding: 6px 12px; }
+      #study-actions > button { min-height: clamp(175px, 37dvh, 300px); }
+      .ss-overlay-card { max-width: 520px; padding: 28px 30px; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex justify-center">
@@ -260,20 +849,40 @@
     ========================================================== -->
     <section id="view-study" class="flex-1 flex flex-col px-4 pt-4 pb-5 min-h-[100svh]">
       <!-- Top Bar -->
-      <header class="flex items-center justify-between mb-3 px-1 shrink-0">
-        <div class="flex items-center gap-2">
-          <h1 class="text-[19px] font-bold tracking-tight text-toss-text">공부 스튜디오</h1>
+      <header class="flex items-center justify-between mb-2.5 px-1 shrink-0 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <h1 class="text-[19px] font-bold tracking-tight text-toss-text truncate">공부 스튜디오</h1>
           <!-- Subtle Boss Counter Badge (Only shown when PASS clicked) -->
-          <span id="session-boss-pill" class="hidden px-2.5 py-0.5 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-bold animate-fade-in">
-            채집 <span id="session-boss-count">0</span>건
+          <span id="session-boss-pill" class="hidden px-2.5 py-0.5 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-bold animate-fade-in shrink-0">
+            👾 <span id="session-boss-count">0</span>
           </span>
         </div>
-        <button id="btn-open-dad-gate" class="btn-press relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-toss-sub text-[13px] font-semibold shadow-toss border border-toss-border/70">
-          <span>아빠 공간</span>
-          <span class="text-xs">🔒</span>
-          <span id="dad-badge-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-toss-red ring-2 ring-white"></span>
-        </button>
+        <div class="ss-top-tools shrink-0">
+          <button id="btn-quick-rest" type="button" class="ss-chip-btn btn-press" title="3분 쉬기 찬스" aria-label="3분 쉬기 찬스">
+            <span>☕</span><span>3분</span>
+          </button>
+          <button id="btn-sound-toggle" type="button" class="ss-chip-btn btn-press" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">
+            <span id="sound-toggle-icon">🔊</span>
+          </button>
+          <button id="btn-open-dad-gate" class="btn-press relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-toss-sub text-[13px] font-semibold shadow-toss border border-toss-border/70">
+            <span>아빠 공간</span>
+            <span class="text-xs">🔒</span>
+            <span id="dad-badge-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-toss-red ring-2 ring-white"></span>
+          </button>
+        </div>
       </header>
+
+      <!-- 메인 화면 복수전(게임 완성) 알림 칩 -->
+      <button id="revenge-game-chip" type="button" class="hidden ss-revenge-chip btn-press shrink-0 animate-fade-in">
+        <span id="revenge-game-text" class="truncate">🎁 어제 PASS한 문제, 게임 완성!</span>
+        <span class="ss-rev-badge">바로 한 판 ↗</span>
+      </button>
+
+      <!-- 정답률 없는 오늘의 블록(별) 바 -->
+      <div id="study-blocks-bar" class="hidden ss-blocks-bar shrink-0 animate-fade-in">
+        <span class="ss-blocks-label">⭐ 오늘의 블록</span>
+        <div id="study-blocks-slots" class="ss-blocks-slots"></div>
+      </div>
 
       <!-- Optional Compact Timer Bar (HIDDEN by default; enabled in Admin Settings) -->
       <div id="compact-timer-bar" class="hidden mb-3 px-4 py-2.5 rounded-[18px] bg-white shadow-toss flex items-center justify-between shrink-0 animate-fade-in">
@@ -301,13 +910,24 @@
           </div>
         </button>
 
-        <!-- MASSIVE STOP BUTTON -->
+        <!-- MASSIVE STOP BUTTON (1초 꾹 누르기 게이지 내장) -->
         <button id="btn-stop" class="btn-press flex-1 min-h-[150px] w-full rounded-[28px] bg-toss-red text-white flex flex-col items-center justify-center p-6 text-center shadow-toss-lg relative overflow-hidden">
+          <div id="stop-hold-fill" class="ss-stop-hold-fill"></div>
           <div class="study-main-title text-[48px] sm:text-[52px] font-extrabold tracking-tight leading-none">STOP</div>
           <div class="study-main-sub text-[16px] sm:text-[17px] font-semibold text-white/90 mt-3">
-            오늘은 여기까지 · 즉시 멈추고 숨 고르기
+            잠시 쉬거나 멈추고 숨 고르기
+          </div>
+          <span id="stop-hold-pill" class="ss-stop-hold-pill">✋ 1초 꾹 눌러 멈추기</span>
+          <div id="stop-hold-bar" class="ss-stop-hold-bar">
+            <div id="stop-hold-bar-inner" class="ss-stop-hold-bar-inner"></div>
           </div>
         </button>
+      </div>
+
+      <!-- 잡은 보스 도감 칩 트레이 (PASS로 포획한 보스가 하나씩 쌓임) -->
+      <div id="session-boss-tray" class="hidden ss-boss-tray no-scrollbar shrink-0 animate-fade-in">
+        <span class="ss-boss-tray-label">포획 보스</span>
+        <div id="session-boss-chips" class="flex items-center gap-1.5"></div>
       </div>
 
       <!-- 아빠 옐로카드 (2장이면 오늘 공부 바로 스탑) -->
@@ -604,6 +1224,84 @@
               <button id="btn-apply-custom-min" class="btn-press px-4 py-2 rounded-[12px] bg-toss-text text-white text-[13px] font-bold">적용</button>
             </div>
           </div>
+
+          <!-- 효과음 설정 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">🔊 효과음 켜기</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">PASS·STOP·옐로카드·별 완료에 부드러운 소리를 내요</p>
+            </div>
+            <button id="btn-toggle-sound-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-sound-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- 원터치 1초 PASS 채집 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">⚡ PASS 원터치 1초 채집</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">모달 없이 바로 포획하고, 필요할 때만 하단 바에서 사진을 찍어요</p>
+            </div>
+            <button id="btn-toggle-quickpass-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-quickpass-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- STOP 1초 꾹 누르기 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">✋ STOP 1초 꾹 누르기</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">실수로 톡 건드리는 걸 막고 꾹 눌러 멈추게 해요</p>
+            </div>
+            <button id="btn-toggle-stophold-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-stophold-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- STOP·옐로카드 20초 호흡 쿨다운 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">🌬️ 20초 호흡 쿨다운</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">STOP이나 옐로카드 2장 직후 함께 숨 고르기를 거쳐요</p>
+            </div>
+            <button id="btn-toggle-breathe-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-breathe-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+
+          <!-- 오늘의 블록(별) 바 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">⭐ 오늘의 블록(별) 바</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">정답률 없이 끝낸 문제·PASS를 별로 채워 진행감을 줘요</p>
+            </div>
+            <button id="btn-toggle-blocks-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-blocks-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+          <div id="blocks-count-config" class="mt-2.5 flex items-center justify-between gap-2">
+            <span class="text-[12px] font-bold text-toss-sub">블록 칸 수</span>
+            <div class="flex items-center gap-1.5">
+              <button data-blocks="3" class="admin-blocks-btn btn-press px-3 py-1 rounded-full text-[12px] font-bold bg-toss-bg text-toss-sub">3칸</button>
+              <button data-blocks="4" class="admin-blocks-btn btn-press px-3 py-1 rounded-full text-[12px] font-bold bg-toss-blue text-white">4칸</button>
+              <button data-blocks="5" class="admin-blocks-btn btn-press px-3 py-1 rounded-full text-[12px] font-bold bg-toss-bg text-toss-sub">5칸</button>
+              <button data-blocks="6" class="admin-blocks-btn btn-press px-3 py-1 rounded-full text-[12px] font-bold bg-toss-bg text-toss-sub">6칸</button>
+            </div>
+          </div>
+
+          <!-- 공부 시작 양손 하이파이브 의식 -->
+          <div class="ss-setting-row">
+            <div>
+              <div class="text-[14px] font-bold text-toss-text">🙌 시작 양손 하이파이브</div>
+              <p class="text-[12px] text-toss-muted mt-0.5">공부 시작 전 아빠와 아이가 손바닥을 맞대고 약속해요</p>
+            </div>
+            <button id="btn-toggle-highfive-setting" role="switch" aria-checked="true" class="toggle-track relative w-12 h-7 rounded-full bg-toss-blue p-1 shrink-0">
+              <span id="toggle-highfive-thumb" class="toggle-thumb block w-5 h-5 rounded-full bg-white shadow-sm transform translate-x-5"></span>
+            </button>
+          </div>
+          <button id="btn-test-highfive" type="button" class="btn-press mt-2.5 w-full py-2.5 rounded-[12px] bg-toss-bg text-toss-sub text-[12.5px] font-bold">
+            🙌 지금 양손 하이파이브 화면 열어보기
+          </button>
         </div>
 
         <!-- 아이 기분 스티커 (기기 전용 · 저장소에 사진을 올리지 않음) -->
@@ -851,6 +1549,173 @@
     알림
   </div>
 
+
+  <!-- =========================================================
+       MODAL 5: STOP 분기 선택 (3분 쉬기 vs 오늘 완전히 끝내기)
+  ========================================================== -->
+  <div id="modal-stop-choice" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4">
+    <div class="toss-card w-full max-w-sm p-6 animate-fade-in">
+      <div class="text-3xl mb-2">🛑</div>
+      <h3 class="text-[19px] font-bold text-toss-text">잘 멈췄어요! 어떻게 할까요?</h3>
+      <p class="text-[13.5px] text-toss-sub mt-1.5 leading-relaxed">
+        잠깐 숨만 고르면 이어갈 수 있을 것 같다면 3분 휴식도 좋아요.
+      </p>
+
+      <label class="flex items-center gap-2 mt-4 p-3 rounded-[14px] bg-toss-bg cursor-pointer">
+        <input id="check-stop-photo" type="checkbox" class="w-4 h-4 shrink-0 accent-[#3182F6]" />
+        <span class="text-[13px] font-semibold text-toss-text">📷 끝내기 전에 막힌 문제 사진도 남기기</span>
+      </label>
+
+      <div class="flex flex-col gap-2.5 mt-4">
+        <button id="btn-stop-choice-rest" type="button" class="btn-press w-full py-3.5 rounded-[16px] bg-toss-blueLight text-toss-blue font-bold text-[15px]">
+          ☕ 3분만 쉬고 다시 보기 (<span id="stop-rest-left">2</span>회 남음)
+        </button>
+        <button id="btn-stop-choice-end" type="button" class="btn-press w-full py-3.5 rounded-[16px] bg-toss-red text-white font-bold text-[15px]">
+          🛑 오늘은 완전히 끝내기
+        </button>
+        <button id="btn-stop-choice-cancel" type="button" class="btn-press w-full py-3 rounded-[16px] bg-toss-bg text-toss-sub font-bold text-[14px]">
+          돌아가기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: 복수전 게임 선택 시트 (완성된 게임 바로 열기)
+  ========================================================== -->
+  <div id="modal-revenge-list" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4">
+    <div class="toss-card w-full max-w-sm p-6 animate-fade-in">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-[18px] font-bold text-toss-text">🎁 복수전! 완성된 게임</h3>
+        <button id="btn-revenge-close" type="button" class="w-8 h-8 rounded-full bg-toss-bg text-toss-sub font-bold">✕</button>
+      </div>
+      <p class="text-[13px] text-toss-sub mb-4">예전에 PASS로 잡아둔 문제가 게임으로 돌아왔어요!</p>
+      <div id="revenge-list-items" class="flex flex-col gap-2.5 max-h-[55vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 1: 3분 휴식 찬스
+  ========================================================== -->
+  <div id="overlay-rest" class="hidden ss-fullscreen-overlay animate-fade-in">
+    <div class="ss-overlay-card">
+      <div class="text-4xl mb-2">☕</div>
+      <h2 class="text-[21px] font-bold text-toss-text">잠깐 3분 쉬고 오자!</h2>
+      <p class="text-[13.5px] text-toss-sub mt-1">공부 생각은 잠깐 내려놓고 몸을 풀어 봐요</p>
+      <div id="rest-clock" class="ss-rest-clock">03:00</div>
+      <div id="rest-tip" class="ss-water-card">💧 물 한 모금 마시고 기지개 쭉 펴기!</div>
+      <div class="flex flex-col gap-2.5 mt-5">
+        <button id="btn-rest-done" type="button" class="btn-press w-full py-3.5 rounded-[16px] bg-toss-blue text-white font-bold text-[15px]">
+          다 쉬었어요 · 공부로 돌아가기
+        </button>
+        <button id="btn-rest-plus" type="button" class="btn-press w-full py-3 rounded-[16px] bg-toss-bg text-toss-sub font-bold text-[13.5px]">
+          + 1분 더 쉬기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 2: STOP·옐로카드 전용 20초 호흡 쿨다운
+  ========================================================== -->
+  <div id="overlay-breathe" class="hidden ss-fullscreen-overlay animate-fade-in">
+    <div class="ss-overlay-card">
+      <div id="breathe-badge" class="inline-block px-3 py-1 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-bold mb-2">
+        🌬️ 함께 숨 고르기
+      </div>
+      <h2 id="breathe-title" class="text-[21px] font-bold text-toss-text">잠깐 멈추고 천천히 숨 쉬자</h2>
+      <p id="breathe-phase" class="text-[15px] font-bold text-toss-blue mt-1.5">코로 천천히 들이마셔요…</p>
+
+      <div class="ss-breath-stage">
+        <div id="breath-ring" class="ss-breath-ring"></div>
+        <div id="breath-core" class="ss-breath-core">
+          <span id="breathe-countdown" class="text-[30px] font-extrabold tabular-nums leading-none">20</span>
+          <span class="text-[11px] font-semibold mt-1 opacity-90">초</span>
+        </div>
+      </div>
+
+      <div class="ss-water-card">
+        <span>💧</span>
+        <span>둘 다 물 한 모금 마시고 어깨 힘 빼기</span>
+      </div>
+
+      <div class="flex flex-col gap-2 mt-5">
+        <button id="btn-breathe-next" type="button" class="btn-press w-full py-3.5 rounded-[16px] bg-toss-blue text-white font-bold text-[15px]">
+          숨 다 골랐어요 · 기분 고르기
+        </button>
+        <button id="btn-breathe-skip" type="button" class="btn-press w-full py-2.5 rounded-[14px] bg-toss-bg text-toss-sub font-bold text-[13px]">
+          바로 기분 고르기로 건너뛰기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY 3: 공부 시작 양손 하이파이브 의식
+  ========================================================== -->
+  <div id="overlay-highfive" class="hidden ss-fullscreen-overlay animate-fade-in">
+    <div class="ss-overlay-card">
+      <div class="inline-block px-3 py-1 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-bold mb-2">
+        🙌 오늘의 시작 약속
+      </div>
+      <h2 class="text-[21px] font-bold text-toss-text leading-snug">
+        몰라도 괜찮아,<br />막히면 바로 PASS!
+      </h2>
+      <p class="text-[13px] text-toss-sub mt-1.5">아빠와 아이가 손바닥을 함께 꾹 눌러 시작해요</p>
+
+      <div class="ss-hf-grid">
+        <button id="hf-pad-dad" type="button" class="ss-hf-pad is-dad">
+          <span class="ss-hf-palm">✋</span>
+          <span class="text-[14px] font-extrabold text-toss-text">아빠 손</span>
+          <span id="hf-dad-state" class="text-[11.5px] font-semibold text-toss-muted">꾹 눌러주세요</span>
+        </button>
+        <button id="hf-pad-kid" type="button" class="ss-hf-pad is-kid">
+          <span class="ss-hf-palm">🤚</span>
+          <span class="text-[14px] font-extrabold text-toss-text">아이 손</span>
+          <span id="hf-kid-state" class="text-[11.5px] font-semibold text-toss-muted">꾹 눌러주세요</span>
+        </button>
+      </div>
+
+      <div class="ss-hf-bar">
+        <div id="hf-bar-fill" class="ss-hf-bar-fill"></div>
+      </div>
+      <p id="hf-hint" class="text-[12px] font-semibold text-toss-muted mb-3">두 손을 같이 대면 짝! 하고 열려요</p>
+
+      <button id="btn-hf-skip" type="button" class="btn-press px-4 py-2 rounded-full bg-toss-bg text-toss-sub text-[12.5px] font-bold">
+        오늘은 바로 시작하기
+      </button>
+    </div>
+  </div>
+
+  <!-- PASS 0.8초 보스 포획 연출 -->
+  <div id="boss-capture-fx" class="hidden">
+    <div class="ss-capture-bubble">
+      <div class="ss-capture-orb">👾</div>
+      <div id="boss-capture-label" class="text-[15px] font-extrabold mt-2.5">보스 포획! +1</div>
+      <div class="text-[12px] opacity-80 mt-0.5">아빠 게임 연구소로 쏙!</div>
+    </div>
+  </div>
+
+  <!-- PASS 직후 6초 하단 사진·메모 추가 미니 바 -->
+  <div id="pass-quick-bar" class="hidden animate-fade-in">
+    <button id="btn-quick-attach-text" type="button" class="ss-quick-btn">
+      <span>📷</span>
+      <span>방금 PASS한 문제, 사진·메모 남길까요?</span>
+    </button>
+    <button id="btn-quick-attach" type="button" class="ss-quick-cta btn-press">사진 찍기</button>
+    <button id="btn-quick-close" type="button" class="ss-quick-close" aria-label="닫기">✕</button>
+    <div id="pass-quick-progress" class="ss-quick-progress"></div>
+  </div>
+
+  <!-- 기분 스티커 캐릭터 카메오 -->
+  <div id="sticker-cameo" class="hidden">
+    <div id="cameo-speech" class="ss-cameo-speech">우와! 잘 넘겼어!</div>
+    <div id="cameo-media" class="ss-cameo-media">✨</div>
+  </div>
+
+  <!-- 컨페티 캔버스 -->
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
   <script>
     /* =========================================================================
        1. CONSTANTS & STATE
@@ -917,11 +1782,18 @@
     ];
 
     const appState = {
-      // Settings (Timer OFF by default!)
+      // Settings (Timer OFF by default, V2 UX features ON by default!)
       settings: {
         id: 'app_settings',
         timerEnabled: false,
-        timerMinutes: 10
+        timerMinutes: 10,
+        soundEnabled: true,
+        quickPassEnabled: true,
+        stopHoldEnabled: true,
+        breatheEnabled: true,
+        blocksEnabled: true,
+        blocksCount: 4,
+        highfiveEnabled: true
       },
 
       // Compact Timer Runtime
@@ -931,10 +1803,15 @@
 
       // Current Study Session
       sessionPassCount: 0,
+      sessionCaughtBosses: [],      // 이번 세션에서 PASS로 포획한 보스 ID 목록
+      sessionBlocks: [],            // 'empty' | 'star' | 'boss'
+      sessionRestLeft: 2,           // 3분 쉬기 찬스 잔여 횟수
+      sessionHighFiveDone: false,   // 이번 세션 하이파이브 완료 여부
       sessionYellowCards: 0,
       sessionYellowTimestamps: [],
       pendingEndType: 'complete', // 'stop' | 'complete' | 'yellow_stop'
       wasRunningBeforeMood: false, // 마음 화면에서 돌아갈 때 타이머 재개 판단
+      captureEditBossId: null,     // 기존 보스 카드 사후 사진/메모 편집용 ID
 
       // 기기 전용 기분 스티커 (3×3 사진에서 잘라 IndexedDB에 저장 · 시트 연결 시 기기끼리 공유)
       moodStickers: [],
@@ -1205,17 +2082,27 @@
       const btn = document.getElementById('btn-yellow-card');
       const count = document.getElementById('yellow-card-count');
       const hint = document.getElementById('yellow-card-hint');
+      document.body.classList.toggle('ss-yellow-tint', n >= 1 && document.documentElement.dataset.view === 'study');
       if (!btn) return;
       count.textContent = `${n}/2`;
       count.className = n >= 1
         ? 'yc-count shrink-0 px-2.5 py-1 rounded-full bg-[#3D2E00] text-[12.5px] font-extrabold text-[#FFD84D] tabular-nums'
         : 'yc-count shrink-0 px-2.5 py-1 rounded-full bg-white/75 text-[12.5px] font-extrabold text-[#3D2E00] tabular-nums';
       hint.textContent = n >= 1
-        ? '1장 받았어요 · 한 장 더면 오늘 공부는 바로 끝'
+        ? '1장 받았어요 · 목소리 톤 주의 (1장 더면 바로 끝)'
         : '목소리가 커졌어요 · 2장이면 오늘 공부는 바로 끝';
       btn.classList.toggle('ring-2', n >= 1);
       btn.classList.toggle('ring-[#F04452]', n >= 1);
       btn.setAttribute('aria-label', `아빠 옐로카드 ${n}/2`);
+    }
+
+    function undoLastYellowCard() {
+      if (appState.sessionYellowCards <= 0) return;
+      appState.sessionYellowCards = Math.max(0, appState.sessionYellowCards - 1);
+      appState.sessionYellowTimestamps.pop();
+      hideYellowBanner();
+      renderYellowCardUI();
+      showToast('옐로카드를 취소했어요');
     }
 
     function handleYellowCard() {
@@ -1223,13 +2110,22 @@
       appState.sessionYellowCards += 1;
       appState.sessionYellowTimestamps.push(Date.now());
       renderYellowCardUI();
+      SFX.yellow();
 
       try { if (navigator.vibrate) navigator.vibrate(appState.sessionYellowCards === 1 ? 60 : [80, 60, 120]); } catch (err) {}
 
       if (appState.sessionYellowCards === 1) {
-        showYellowBanner(1, '🟨 옐로카드 1장!<br/><span class="font-bold">아빠, 목소리 조금만 낮춰 주세요.<br/>1장 더 받으면 오늘 공부는 바로 멈춰요!</span>');
+        showYellowBanner(
+          1,
+          '🟨 옐로카드 1장!<br/><span class="font-bold">아빠, 목소리 조금만 낮춰 주세요.<br/>1장 더 받으면 오늘 공부는 바로 멈춰요!</span>' +
+          '<div><button id="btn-yc-undo" type="button" class="ss-yc-undo-btn btn-press">↩ 실수였어 (취소)</button></div>'
+        );
+        clearTimeout(yellowBannerTimer);
+        yellowBannerTimer = setTimeout(() => hideYellowBanner(), 5500);
+        const undoBtn = document.getElementById('btn-yc-undo');
+        if (undoBtn) undoBtn.onclick = undoLastYellowCard;
       } else {
-        endStudySession('yellow_stop');
+        startBreatheCooldown('yellow_stop');
         showYellowBanner(2, '🟨🟨 옐로카드 2장!<br/><span class="font-bold">약속대로 오늘 공부는 여기서 바로 스탑해요!</span>');
       }
     }
@@ -1242,7 +2138,9 @@
       ['study', 'mood', 'dad'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
+      document.body.classList.toggle('ss-yellow-tint', viewName === 'study' && appState.sessionYellowCards >= 1);
       hideYellowBanner();
+      if (viewName !== 'study') hidePassQuickBar();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1253,7 +2151,14 @@
           appState.settings = {
             id: 'app_settings',
             timerEnabled: Boolean(saved.timerEnabled),
-            timerMinutes: Number(saved.timerMinutes) || 10
+            timerMinutes: Number(saved.timerMinutes) || 10,
+            soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true,
+            quickPassEnabled: saved.quickPassEnabled !== undefined ? Boolean(saved.quickPassEnabled) : true,
+            stopHoldEnabled: saved.stopHoldEnabled !== undefined ? Boolean(saved.stopHoldEnabled) : true,
+            breatheEnabled: saved.breatheEnabled !== undefined ? Boolean(saved.breatheEnabled) : true,
+            blocksEnabled: saved.blocksEnabled !== undefined ? Boolean(saved.blocksEnabled) : true,
+            blocksCount: Math.min(6, Math.max(3, Number(saved.blocksCount) || 4)),
+            highfiveEnabled: saved.highfiveEnabled !== undefined ? Boolean(saved.highfiveEnabled) : true
           };
         }
       } catch (err) {
@@ -1279,6 +2184,7 @@
         pauseTimer();
         bar.classList.add('hidden');
       }
+      applyInteractiveSettingsUI();
     }
 
     async function refreshData() {
@@ -1292,6 +2198,8 @@
 
         const hasUnchecked = appState.sessions.some((s) => !s.dadChecked);
         document.getElementById('dad-badge-dot').classList.toggle('hidden', !hasUnchecked);
+        renderRevengeChip();
+        renderBossTray();
       } catch (err) {
         console.error('Data refresh error:', err);
       }
@@ -1385,22 +2293,34 @@
     /* =========================================================================
        6. 5-SECOND BOSS CAPTURE MODAL
     ========================================================================= */
-    function openCaptureModal(mode) {
+    function openCaptureModal(mode, editBossId = null) {
       appState.captureMode = mode;
-      appState.capturePhotoDataUrl = '';
-      appState.captureSelectedTags = [];
+      appState.captureEditBossId = editBossId || null;
+      const existing = editBossId ? appState.bosses.find((b) => b.id === editBossId) : null;
+
+      appState.capturePhotoDataUrl = existing && existing.photoDataUrl ? existing.photoDataUrl : '';
+      appState.captureSelectedTags = existing && Array.isArray(existing.tags)
+        ? existing.tags.filter((t) => t !== '기타')
+        : [];
       appState.wasRunningBeforeCapture = appState.isRunning;
 
-      if (mode === 'PASS' || mode === 'STOP') {
+      if (mode === 'PASS' || mode === 'STOP' || mode === 'EDIT') {
         pauseTimer();
       }
+      hidePassQuickBar();
 
       const badge = document.getElementById('capture-badge');
       const title = document.getElementById('capture-title');
       const saveBtn = document.getElementById('btn-capture-save');
       const skipBtn = document.getElementById('btn-capture-skip');
 
-      if (mode === 'PASS') {
+      if (mode === 'EDIT') {
+        badge.textContent = '📷 보스 사진·메모 보충';
+        badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-toss-blueLight text-toss-blue mb-1.5';
+        title.textContent = '방금 잡은 보스에 사진과 메모를 채워둘까요?';
+        saveBtn.textContent = '보스 정보 업데이트';
+        skipBtn.classList.add('hidden');
+      } else if (mode === 'PASS') {
         badge.textContent = 'PASS · 게임 소재 채집';
         badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-toss-blueLight text-toss-blue mb-1.5';
         title.textContent = '좋은 선택! 막힌 문제·활동을 게임 소재로 잡아볼까요?';
@@ -1410,9 +2330,9 @@
       } else if (mode === 'STOP') {
         badge.textContent = 'STOP · 즉시 멈춤';
         badge.className = 'inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-toss-redLight text-toss-red mb-1.5';
-        title.textContent = '잘 멈췄습니다. 문제만 5초 만에 찍고 바로 마칠게요.';
-        saveBtn.textContent = '게임 연구소에 저장';
-        skipBtn.textContent = '사진 없이 바로 넘어가기';
+        title.textContent = '잘 멈췄습니다. 문제만 5초 만에 찍고 바로 숨 고를게요.';
+        saveBtn.textContent = '저장하고 숨 고르기로';
+        skipBtn.textContent = '사진 없이 바로 숨 고르기';
         skipBtn.classList.remove('hidden');
       } else {
         badge.textContent = '게임 연구소';
@@ -1423,9 +2343,16 @@
       }
 
       document.getElementById('capture-photo-input').value = '';
-      document.getElementById('capture-photo-placeholder').classList.remove('hidden');
-      document.getElementById('capture-photo-preview-wrap').classList.add('hidden');
-      document.getElementById('capture-memo').value = '';
+      if (appState.capturePhotoDataUrl) {
+        document.getElementById('capture-photo-preview').src = appState.capturePhotoDataUrl;
+        document.getElementById('capture-photo-placeholder').classList.add('hidden');
+        document.getElementById('capture-photo-preview-wrap').classList.remove('hidden');
+      } else {
+        document.getElementById('capture-photo-placeholder').classList.remove('hidden');
+        document.getElementById('capture-photo-preview-wrap').classList.add('hidden');
+      }
+      const existingMemo = existing && existing.memo && !existing.memo.includes('사진·메모 보충 가능') ? existing.memo : '';
+      document.getElementById('capture-memo').value = existingMemo;
       renderCaptureTags();
 
       document.getElementById('modal-capture').classList.remove('hidden');
@@ -1465,6 +2392,30 @@
       const memo = document.getElementById('capture-memo').value.trim();
       const tags = appState.captureSelectedTags.length > 0 ? [...appState.captureSelectedTags] : ['기타'];
 
+      if (appState.captureMode === 'EDIT' && appState.captureEditBossId) {
+        const existing = appState.bosses.find((b) => b.id === appState.captureEditBossId);
+        if (existing) {
+          const updated = {
+            ...existing,
+            tags,
+            memo: memo || (tags[0] !== '기타' ? `${tags[0]} 관련 막힌 문제` : existing.memo),
+            photoDataUrl: appState.capturePhotoDataUrl || existing.photoDataUrl || '',
+            needsDetail: false,
+            updatedAt: Date.now()
+          };
+          await DB.put('bosses', updated);
+          await refreshData();
+          queueSync();
+        }
+        appState.captureEditBossId = null;
+        closeCaptureModal();
+        renderBossTray();
+        if (document.documentElement.dataset.view === 'dad') renderLabTab();
+        showToast('📷 보스 사진·메모가 보충되었어요!');
+        if (appState.wasRunningBeforeCapture && document.documentElement.dataset.view === 'study') startTimer();
+        return;
+      }
+
       const boss = {
         id: uid(),
         timestamp: Date.now(),
@@ -1484,12 +2435,18 @@
 
       if (appState.captureMode === 'PASS') {
         appState.sessionPassCount += 1;
+        appState.sessionCaughtBosses.push(boss.id);
+        markNextBlockAsBoss();
         updateSessionPill();
+        renderBossTray();
+        SFX.pass();
+        triggerBossCaptureFx(appState.sessionPassCount);
+        showStickerCameo('pass');
         showToast('보스 도감에 등록 완료! 다음 문제로 가볍게 넘어가요');
         if (appState.wasRunningBeforeCapture) startTimer();
       } else if (appState.captureMode === 'STOP') {
-        showToast('저장 완료! 오늘 공부를 마무리해요.');
-        endStudySession('stop');
+        showToast('저장 완료! 함께 숨을 고를게요.');
+        startBreatheCooldown('stop');
       } else {
         showToast('새 게임 소재가 등록되었어요!');
         renderLabTab();
@@ -1586,6 +2543,8 @@
       document.getElementById('mood-step-select').classList.add('hidden');
       document.getElementById('mood-step-thanks').classList.remove('hidden');
       document.getElementById('btn-mood-back').classList.add('hidden');
+      SFX.complete();
+      launchConfetti(42);
     }
 
     /* =========================================================================
@@ -1885,7 +2844,10 @@
                     ${triggerBadge}
                     <span class="text-[11px] text-toss-muted">${formatShortDate(b.timestamp)}</span>
                   </div>
-                  <button data-del-boss="${b.id}" class="btn-del-boss text-[12px] text-toss-muted hover:text-toss-red px-1">삭제</button>
+                  <div class="flex items-center gap-2">
+                    <button data-edit-boss="${b.id}" class="btn-edit-boss text-[12px] font-bold text-toss-blue px-1">${b.photoDataUrl ? '수정' : '📷 사진 추가'}</button>
+                    <button data-del-boss="${b.id}" class="btn-del-boss text-[12px] text-toss-muted hover:text-toss-red px-1">삭제</button>
+                  </div>
                 </div>
                 <p class="text-[14px] font-bold text-toss-text leading-snug break-words">${escapeHtml(b.memo)}</p>
                 <div class="flex flex-wrap gap-1 mt-1.5">${tagsHtml}</div>
@@ -1976,6 +2938,10 @@
         };
       });
 
+      listEl.querySelectorAll('.btn-edit-boss').forEach((btn) => {
+        btn.onclick = () => openCaptureModal('EDIT', btn.dataset.editBoss);
+      });
+
       listEl.querySelectorAll('.btn-del-boss').forEach((btn) => {
         btn.onclick = async () => {
           const ok = await showConfirmModal('소재 카드를 삭제할까요?', '삭제된 사진과 메모는 복구할 수 없어요.', '삭제');
@@ -2009,6 +2975,34 @@
 
       document.querySelectorAll('.admin-min-btn').forEach((btn) => {
         const active = Number(btn.dataset.min) === appState.settings.timerMinutes;
+        btn.classList.toggle('bg-toss-blue', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-toss-bg', !active);
+        btn.classList.toggle('text-toss-sub', !active);
+      });
+
+      const syncToggle = (btnId, thumbId, on) => {
+        const t = document.getElementById(btnId);
+        const th = document.getElementById(thumbId);
+        if (!t || !th) return;
+        t.setAttribute('aria-checked', String(on));
+        t.classList.toggle('bg-toss-blue', on);
+        t.classList.toggle('bg-[#D1D6DB]', !on);
+        th.classList.toggle('translate-x-5', on);
+        th.classList.toggle('translate-x-0', !on);
+      };
+
+      syncToggle('btn-toggle-sound-setting', 'toggle-sound-thumb', appState.settings.soundEnabled);
+      syncToggle('btn-toggle-quickpass-setting', 'toggle-quickpass-thumb', appState.settings.quickPassEnabled);
+      syncToggle('btn-toggle-stophold-setting', 'toggle-stophold-thumb', appState.settings.stopHoldEnabled);
+      syncToggle('btn-toggle-breathe-setting', 'toggle-breathe-thumb', appState.settings.breatheEnabled);
+      syncToggle('btn-toggle-blocks-setting', 'toggle-blocks-thumb', appState.settings.blocksEnabled);
+      syncToggle('btn-toggle-highfive-setting', 'toggle-highfive-thumb', appState.settings.highfiveEnabled);
+
+      const blocksCfg = document.getElementById('blocks-count-config');
+      if (blocksCfg) blocksCfg.classList.toggle('hidden', !appState.settings.blocksEnabled);
+      document.querySelectorAll('.admin-blocks-btn').forEach((btn) => {
+        const active = Number(btn.dataset.blocks) === appState.settings.blocksCount;
         btn.classList.toggle('bg-toss-blue', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('bg-toss-bg', !active);
@@ -2725,6 +3719,13 @@
             id: 'app_settings',
             timerEnabled: Boolean(m.settings.timerEnabled),
             timerMinutes: Number(m.settings.timerMinutes) || 10,
+            soundEnabled: m.settings.soundEnabled !== undefined ? Boolean(m.settings.soundEnabled) : appState.settings.soundEnabled,
+            quickPassEnabled: m.settings.quickPassEnabled !== undefined ? Boolean(m.settings.quickPassEnabled) : appState.settings.quickPassEnabled,
+            stopHoldEnabled: m.settings.stopHoldEnabled !== undefined ? Boolean(m.settings.stopHoldEnabled) : appState.settings.stopHoldEnabled,
+            breatheEnabled: m.settings.breatheEnabled !== undefined ? Boolean(m.settings.breatheEnabled) : appState.settings.breatheEnabled,
+            blocksEnabled: m.settings.blocksEnabled !== undefined ? Boolean(m.settings.blocksEnabled) : appState.settings.blocksEnabled,
+            blocksCount: Math.min(6, Math.max(3, Number(m.settings.blocksCount) || appState.settings.blocksCount || 4)),
+            highfiveEnabled: m.settings.highfiveEnabled !== undefined ? Boolean(m.settings.highfiveEnabled) : appState.settings.highfiveEnabled,
             updatedAt: Number(m.settings.updatedAt) || 0
           };
           await DB.put('settings', next);
@@ -2814,6 +3815,698 @@
       }
     }
 
+
+    /* =========================================================================
+       14-B. STUDY STUDIO V2 INTERACTIVE ENGINE
+       (Web Audio SFX · Confetti · Sticker Cameo · Quick PASS · Boss Tray ·
+        Revenge Games · Star Blocks · STOP Hold · 3-Min Rest · 20s Breathe · High-Five)
+    ========================================================================= */
+    const SFX = {
+      ctx: null,
+      ensure() {
+        if (!appState.settings.soundEnabled) return null;
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        } catch (err) {
+          return null;
+        }
+      },
+      tone(freq, startOffset, duration, type = 'sine', peak = 0.14, endFreq = null) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + duration);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(peak, t0 + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.03);
+      },
+      pass() {
+        // 경쾌한 아이템 포획 상승음 (C5 -> E5 -> G5)
+        this.tone(523.25, 0, 0.12, 'triangle', 0.14);
+        this.tone(659.25, 0.08, 0.12, 'triangle', 0.14);
+        this.tone(783.99, 0.16, 0.24, 'triangle', 0.16);
+      },
+      stop() {
+        // 부드러운 명상 종소리 (저주파 + 따뜻한 배음)
+        this.tone(392.0, 0, 1.05, 'sine', 0.13);
+        this.tone(587.33, 0.02, 0.85, 'sine', 0.06);
+        this.tone(784.0, 0.04, 0.65, 'sine', 0.03);
+      },
+      yellow() {
+        // 짧은 휘슬 2연음
+        this.tone(1180, 0, 0.11, 'sine', 0.11, 1340);
+        this.tone(1240, 0.15, 0.16, 'sine', 0.11, 1080);
+      },
+      star() {
+        // 맑은 별 팅! 소리
+        this.tone(880, 0, 0.11, 'sine', 0.11);
+        this.tone(1318.5, 0.07, 0.22, 'sine', 0.12);
+      },
+      complete() {
+        // 따뜻한 장화음 아르페지오
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          this.tone(f, idx * 0.085, 0.38, 'triangle', 0.12);
+        });
+      },
+      highfive() {
+        // 짝! 밝은 하이파이브 화음
+        this.tone(587.33, 0, 0.16, 'triangle', 0.15);
+        this.tone(880.0, 0.04, 0.28, 'sine', 0.14);
+        this.tone(1174.66, 0.09, 0.34, 'sine', 0.12);
+      },
+      chime() {
+        this.tone(659.25, 0, 0.22, 'sine', 0.12);
+        this.tone(783.99, 0.16, 0.36, 'sine', 0.12);
+      }
+    };
+
+    /* ── 컨페티(색종이) 캔버스 연출 ───────────────────────────── */
+    let confettiAnimId = null;
+    function launchConfetti(count = 64) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.classList.remove('hidden');
+
+      const colors = ['#3182F6', '#00C471', '#FFD84D', '#FF758C', '#8B5CF6', '#38BDF8'];
+      const particles = Array.from({ length: count }, () => ({
+        x: window.innerWidth * (0.15 + Math.random() * 0.7),
+        y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 80,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -5 - Math.random() * 7,
+        size: 6 + Math.random() * 6,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.28,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const step = () => {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = 0;
+        for (const p of particles) {
+          p.vy += 0.24;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= 0.013;
+          if (p.life > 0 && p.y < window.innerHeight + 30) {
+            alive += 1;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        if (alive > 0) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          canvas.classList.add('hidden');
+          confettiAnimId = null;
+        }
+      };
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
+    /* ── 기분 스티커 캐릭터 카메오 ───────────────────────────── */
+    let cameoTimer = null;
+    function showStickerCameo(kind) {
+      const wrap = document.getElementById('sticker-cameo');
+      const speech = document.getElementById('cameo-speech');
+      const media = document.getElementById('cameo-media');
+      if (!wrap || !speech || !media) return;
+
+      const presets = {
+        pass: { idxs: [3, 6, 7], emoji: '👾', texts: ['게임 재료 겟!', '잘 넘겼어!', '보스 포획 완료!'] },
+        star: { idxs: [1, 6, 7], emoji: '⭐', texts: ['한 칸 반짝!', '멋지다!', '화이팅!'] },
+        complete: { idxs: [8, 3, 6], emoji: '🎉', texts: ['오늘도 최고!', '기분 좋게 끝!', '고마워!'] }
+      };
+      const cfg = presets[kind] || presets.pass;
+      const text = cfg.texts[Math.floor(Math.random() * cfg.texts.length)];
+      speech.textContent = text;
+
+      if (appState.moodStickers.length === 9) {
+        const pickIdx = cfg.idxs[Math.floor(Math.random() * cfg.idxs.length)];
+        const st = appState.moodStickers.find((s) => s.index === pickIdx) || appState.moodStickers[0];
+        media.innerHTML = `<img src="${st.dataUrl}" alt="${escapeHtml(st.label)}" />`;
+      } else {
+        media.innerHTML = `<span style="font-size:42px;line-height:1;">${cfg.emoji}</span>`;
+      }
+
+      wrap.classList.remove('hidden');
+      wrap.style.animation = 'none';
+      void wrap.offsetWidth;
+      wrap.style.animation = '';
+      clearTimeout(cameoTimer);
+      cameoTimer = setTimeout(() => wrap.classList.add('hidden'), 1680);
+    }
+
+    /* ── PASS 0.8초 포획 연출 + 6초 사후 사진 추가 미니 바 ───────── */
+    let bossFxTimer = null;
+    let quickBarTimer = null;
+    let quickBarBossId = null;
+
+    function triggerBossCaptureFx(count) {
+      const fx = document.getElementById('boss-capture-fx');
+      const label = document.getElementById('boss-capture-label');
+      if (!fx || !label) return;
+      label.textContent = `보스 포획! #${count}`;
+      fx.classList.remove('hidden');
+      const bubble = fx.querySelector('.ss-capture-bubble');
+      if (bubble) {
+        bubble.style.animation = 'none';
+        void bubble.offsetWidth;
+        bubble.style.animation = '';
+      }
+      clearTimeout(bossFxTimer);
+      bossFxTimer = setTimeout(() => fx.classList.add('hidden'), 880);
+    }
+
+    function showPassQuickBar(bossId) {
+      quickBarBossId = bossId;
+      const bar = document.getElementById('pass-quick-bar');
+      const prog = document.getElementById('pass-quick-progress');
+      if (!bar || !prog) return;
+      bar.classList.remove('hidden');
+      prog.style.transition = 'none';
+      prog.style.width = '100%';
+      void prog.offsetWidth;
+      prog.style.transition = 'width 6s linear';
+      prog.style.width = '0%';
+      clearTimeout(quickBarTimer);
+      quickBarTimer = setTimeout(() => hidePassQuickBar(), 6100);
+    }
+
+    function hidePassQuickBar() {
+      clearTimeout(quickBarTimer);
+      const bar = document.getElementById('pass-quick-bar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    async function handleQuickPass() {
+      const boss = {
+        id: uid(),
+        timestamp: Date.now(),
+        trigger: 'PASS',
+        tags: ['기타'],
+        memo: 'PASS로 채집한 문제 (사진·메모 보충 가능)',
+        photoDataUrl: '',
+        needsDetail: true,
+        status: 'collected',
+        gameUrl: '',
+        updatedAt: Date.now()
+      };
+      await DB.put('bosses', boss);
+      appState.sessionPassCount += 1;
+      appState.sessionCaughtBosses.push(boss.id);
+      await refreshData();
+      queueSync();
+
+      markNextBlockAsBoss();
+      updateSessionPill();
+      renderBossTray();
+      SFX.pass();
+      try { if (navigator.vibrate) navigator.vibrate(35); } catch (err) {}
+      triggerBossCaptureFx(appState.sessionPassCount);
+      showStickerCameo('pass');
+      showPassQuickBar(boss.id);
+    }
+
+    /* ── 잡은 보스 도감 칩 트레이 ───────────────────────────────── */
+    function renderBossTray() {
+      const tray = document.getElementById('session-boss-tray');
+      const wrap = document.getElementById('session-boss-chips');
+      if (!tray || !wrap) return;
+      if (appState.sessionCaughtBosses.length === 0) {
+        tray.classList.add('hidden');
+        return;
+      }
+      tray.classList.remove('hidden');
+      wrap.innerHTML = appState.sessionCaughtBosses.map((bid, idx) => {
+        const b = appState.bosses.find((x) => x.id === bid);
+        const hasPhoto = Boolean(b && b.photoDataUrl);
+        return `
+          <button type="button" data-tray-boss="${bid}" class="ss-boss-chip btn-press ${hasPhoto ? 'has-photo' : ''}">
+            <span>👾</span>
+            <span>보스 ${idx + 1}</span>
+            <span>${hasPhoto ? '✓' : '📷'}</span>
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.ss-boss-chip').forEach((btn) => {
+        btn.onclick = () => openCaptureModal('EDIT', btn.dataset.trayBoss);
+      });
+    }
+
+    /* ── 메인 화면 '복수전(게임 완성)' 알림 칩 ───────────────────── */
+    function getRevengeBosses() {
+      return appState.bosses.filter((b) => b && b.gameUrl && b.status !== 'defeated');
+    }
+
+    function renderRevengeChip() {
+      const chip = document.getElementById('revenge-game-chip');
+      const textEl = document.getElementById('revenge-game-text');
+      if (!chip || !textEl) return;
+      const list = getRevengeBosses();
+      if (list.length === 0) {
+        chip.classList.add('hidden');
+        return;
+      }
+      chip.classList.remove('hidden');
+      textEl.textContent = list.length === 1
+        ? `🎁 PASS했던 문제, 게임 완성! (${list[0].memo.slice(0, 18)})`
+        : `🎁 예전에 PASS한 문제 ${list.length}개, 게임 완성!`;
+    }
+
+    function openRevengeModal() {
+      const list = getRevengeBosses();
+      if (list.length === 0) return;
+      if (list.length === 1) {
+        window.open(list[0].gameUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const wrap = document.getElementById('revenge-list-items');
+      wrap.innerHTML = list.map((b) => `
+        <div class="p-3 rounded-[16px] bg-toss-bg flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[13.5px] font-bold text-toss-text truncate">${escapeHtml(b.memo)}</div>
+            <div class="text-[11px] text-toss-muted mt-0.5">${formatShortDate(b.timestamp)} · ${(b.tags || []).join(', ')}</div>
+          </div>
+          <a href="${escapeHtml(b.gameUrl)}" target="_blank" rel="noopener noreferrer" class="btn-press shrink-0 px-3 py-2 rounded-[12px] bg-toss-blue text-white text-[12px] font-bold">열기 ↗</a>
+        </div>
+      `).join('');
+      document.getElementById('modal-revenge-list').classList.remove('hidden');
+    }
+
+    /* ── 정답률 없는 오늘의 블록(별) 바 ─────────────────────────── */
+    function ensureSessionBlocks() {
+      const n = appState.settings.blocksCount || 4;
+      while (appState.sessionBlocks.length < n) appState.sessionBlocks.push('empty');
+      if (appState.sessionBlocks.length > n) appState.sessionBlocks = appState.sessionBlocks.slice(0, n);
+    }
+
+    function renderStudyBlocks(popIndex = -1) {
+      const bar = document.getElementById('study-blocks-bar');
+      const wrap = document.getElementById('study-blocks-slots');
+      if (!bar || !wrap) return;
+      if (!appState.settings.blocksEnabled) {
+        bar.classList.add('hidden');
+        return;
+      }
+      ensureSessionBlocks();
+      bar.classList.remove('hidden');
+      wrap.innerHTML = appState.sessionBlocks.map((st, idx) => {
+        const cls = st === 'star' ? 'is-star' : st === 'boss' ? 'is-boss' : '';
+        const pop = idx === popIndex ? 'ss-slot-pop' : '';
+        const icon = st === 'star' ? '⭐' : st === 'boss' ? '👾' : String(idx + 1);
+        return `<button type="button" data-slot="${idx}" class="ss-block-slot ${cls} ${pop}" aria-label="${idx + 1}번째 블록">${icon}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('.ss-block-slot').forEach((btn) => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.slot);
+          const cur = appState.sessionBlocks[i];
+          if (cur === 'empty') {
+            appState.sessionBlocks[i] = 'star';
+            SFX.star();
+            try { if (navigator.vibrate) navigator.vibrate(20); } catch (err) {}
+            renderStudyBlocks(i);
+            if (appState.sessionBlocks.every((x) => x !== 'empty')) {
+              SFX.complete();
+              launchConfetti(36);
+              showStickerCameo('star');
+              showToast('⭐ 오늘의 블록을 모두 채웠어요!');
+            }
+          } else {
+            appState.sessionBlocks[i] = 'empty';
+            renderStudyBlocks(-1);
+          }
+        };
+      });
+    }
+
+    function markNextBlockAsBoss() {
+      if (!appState.settings.blocksEnabled) return;
+      ensureSessionBlocks();
+      const idx = appState.sessionBlocks.indexOf('empty');
+      if (idx >= 0) {
+        appState.sessionBlocks[idx] = 'boss';
+        renderStudyBlocks(idx);
+      }
+    }
+
+    /* ── STOP 1초 꾹 누르기 오작동 방지 인터랙션 ────────────────── */
+    let stopHoldRaf = null;
+    let stopHoldStart = 0;
+    let stopHoldTriggered = false;
+    const STOP_HOLD_MS = 850;
+
+    function resetStopHoldVisual() {
+      if (stopHoldRaf) {
+        cancelAnimationFrame(stopHoldRaf);
+        stopHoldRaf = null;
+      }
+      const fill = document.getElementById('stop-hold-fill');
+      const bar = document.getElementById('stop-hold-bar-inner');
+      if (fill) fill.style.height = '0%';
+      if (bar) bar.style.width = '0%';
+    }
+
+    function setupStopHoldInteraction() {
+      const btn = document.getElementById('btn-stop');
+      if (!btn) return;
+
+      const onStart = (e) => {
+        if (!appState.settings.stopHoldEnabled) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        stopHoldTriggered = false;
+        stopHoldStart = performance.now();
+        const fill = document.getElementById('stop-hold-fill');
+        const bar = document.getElementById('stop-hold-bar-inner');
+
+        const tick = (now) => {
+          const pct = Math.min(1, (now - stopHoldStart) / STOP_HOLD_MS);
+          if (fill) fill.style.height = `${Math.round(pct * 100)}%`;
+          if (bar) bar.style.width = `${Math.round(pct * 100)}%`;
+          if (pct >= 1) {
+            stopHoldTriggered = true;
+            resetStopHoldVisual();
+            triggerStopAction();
+            return;
+          }
+          stopHoldRaf = requestAnimationFrame(tick);
+        };
+        stopHoldRaf = requestAnimationFrame(tick);
+      };
+
+      const onCancel = () => {
+        if (!appState.settings.stopHoldEnabled) return;
+        const elapsed = stopHoldStart ? performance.now() - stopHoldStart : 0;
+        const wasHolding = Boolean(stopHoldRaf);
+        resetStopHoldVisual();
+        stopHoldStart = 0;
+        if (wasHolding && !stopHoldTriggered && elapsed > 20 && elapsed < STOP_HOLD_MS) {
+          showToast('✋ STOP은 1초 꾹 눌러주세요 (실수 방지)');
+        }
+      };
+
+      btn.addEventListener('pointerdown', onStart);
+      btn.addEventListener('pointerup', onCancel);
+      btn.addEventListener('pointerleave', onCancel);
+      btn.addEventListener('pointercancel', onCancel);
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
+      btn.onclick = () => {
+        if (!appState.settings.stopHoldEnabled) {
+          triggerStopAction();
+        }
+      };
+    }
+
+    function triggerStopAction() {
+      SFX.stop();
+      try { if (navigator.vibrate) navigator.vibrate([40, 40, 60]); } catch (err) {}
+      openStopChoiceModal();
+    }
+
+    /* ── STOP 분기 모달 & 3분 휴식 타이머 ───────────────────────── */
+    let restTimerId = null;
+    let restRemainingSec = 180;
+    let wasRunningBeforeRest = false;
+    const REST_TIPS = [
+      '💧 물 한 모금 마시고 기지개 쭉 펴기!',
+      '🪟 창밖 먼 곳을 10초 동안 바라보기',
+      '🙆‍♂️ 어깨를 크게 3바퀴 돌려 긴장 풀기',
+      '🤗 아빠랑 가위바위보 한 판 하고 오기'
+    ];
+
+    function openStopChoiceModal() {
+      document.getElementById('stop-rest-left').textContent = String(appState.sessionRestLeft);
+      const restBtn = document.getElementById('btn-stop-choice-rest');
+      restBtn.classList.toggle('hidden', appState.sessionRestLeft <= 0);
+      document.getElementById('check-stop-photo').checked = false;
+      document.getElementById('modal-stop-choice').classList.remove('hidden');
+    }
+
+    function startThreeMinRest() {
+      if (appState.sessionRestLeft <= 0) {
+        showToast('오늘 3분 쉬기 찬스를 모두 썼어요');
+        return;
+      }
+      appState.sessionRestLeft -= 1;
+      wasRunningBeforeRest = appState.isRunning;
+      pauseTimer();
+      restRemainingSec = 180;
+      const tip = REST_TIPS[Math.floor(Math.random() * REST_TIPS.length)];
+      document.getElementById('rest-tip').textContent = tip;
+      updateRestClockUI();
+      document.getElementById('overlay-rest').classList.remove('hidden');
+      SFX.chime();
+
+      clearInterval(restTimerId);
+      restTimerId = setInterval(() => {
+        if (restRemainingSec > 0) {
+          restRemainingSec -= 1;
+          updateRestClockUI();
+        }
+        if (restRemainingSec <= 0) {
+          clearInterval(restTimerId);
+          restTimerId = null;
+          SFX.complete();
+          showToast('☕ 3분 휴식 끝! 천천히 다시 시작해 볼까요?');
+        }
+      }, 1000);
+    }
+
+    function updateRestClockUI() {
+      const m = String(Math.floor(restRemainingSec / 60)).padStart(2, '0');
+      const s = String(restRemainingSec % 60).padStart(2, '0');
+      document.getElementById('rest-clock').textContent = `${m}:${s}`;
+    }
+
+    function finishThreeMinRest() {
+      clearInterval(restTimerId);
+      restTimerId = null;
+      document.getElementById('overlay-rest').classList.add('hidden');
+      if (wasRunningBeforeRest && appState.settings.timerEnabled) startTimer();
+      wasRunningBeforeRest = false;
+      showToast('개운하게 다시 이어가요!');
+    }
+
+    /* ── STOP · 옐로카드 20초 호흡 쿨다운 ───────────────────────── */
+    let breatheInterval = null;
+    let breatheSec = 20;
+    let breathePendingEndType = 'stop';
+
+    function startBreatheCooldown(endedBy) {
+      if (!appState.settings.breatheEnabled) {
+        endStudySession(endedBy);
+        return;
+      }
+      breathePendingEndType = endedBy;
+      pauseTimer();
+      breatheSec = 20;
+
+      const badge = document.getElementById('breathe-badge');
+      const title = document.getElementById('breathe-title');
+      if (endedBy === 'yellow_stop') {
+        badge.textContent = '🟨🟨 약속대로 멈춤 · 함께 숨 고르기';
+        title.textContent = '아빠도 아이도 잠시 숨을 고르자';
+      } else {
+        badge.textContent = '🛑 STOP · 함께 숨 고르기';
+        title.textContent = '잘 멈췄어요! 20초만 천천히 숨 쉬자';
+      }
+
+      const overlay = document.getElementById('overlay-breathe');
+      overlay.classList.remove('hidden');
+      updateBreatheFrame();
+
+      clearInterval(breatheInterval);
+      breatheInterval = setInterval(() => {
+        breatheSec -= 1;
+        if (breatheSec <= 0) {
+          finishBreatheCooldown();
+          return;
+        }
+        updateBreatheFrame();
+      }, 1000);
+    }
+
+    function updateBreatheFrame() {
+      const countEl = document.getElementById('breathe-countdown');
+      const phaseEl = document.getElementById('breathe-phase');
+      const ring = document.getElementById('breath-ring');
+      const core = document.getElementById('breath-core');
+      if (countEl) countEl.textContent = String(breatheSec);
+
+      // 4초 들이마시기 / 4초 내쉬기 반복
+      const elapsed = 20 - breatheSec;
+      const isInhale = Math.floor(elapsed / 4) % 2 === 0;
+      if (phaseEl) {
+        phaseEl.textContent = isInhale ? '코로 천천히 들이마셔요… (4초)' : '입으로 후~ 길게 내쉬어요… (4초)';
+      }
+      if (ring && core) {
+        ring.classList.toggle('inhale', isInhale);
+        ring.classList.toggle('exhale', !isInhale);
+        core.classList.toggle('inhale', isInhale);
+        core.classList.toggle('exhale', !isInhale);
+      }
+    }
+
+    function finishBreatheCooldown() {
+      clearInterval(breatheInterval);
+      breatheInterval = null;
+      document.getElementById('overlay-breathe').classList.add('hidden');
+      endStudySession(breathePendingEndType);
+    }
+
+    /* ── 공부 시작 양손 하이파이브 의식 ─────────────────────────── */
+    let hfDadDown = false;
+    let hfKidDown = false;
+    let hfLatchTimer = null;
+    let hfRaf = null;
+    let hfStart = 0;
+    const HF_HOLD_MS = 650;
+
+    function openHighFiveOverlay() {
+      hfDadDown = false;
+      hfKidDown = false;
+      updateHighFiveUI(0);
+      document.getElementById('overlay-highfive').classList.remove('hidden');
+    }
+
+    function closeHighFiveOverlay(celebrate) {
+      if (hfRaf) { cancelAnimationFrame(hfRaf); hfRaf = null; }
+      clearTimeout(hfLatchTimer);
+      appState.sessionHighFiveDone = true;
+      document.getElementById('overlay-highfive').classList.add('hidden');
+      if (celebrate) {
+        SFX.highfive();
+        launchConfetti(48);
+        try { if (navigator.vibrate) navigator.vibrate([30, 30, 50]); } catch (err) {}
+        showToast('🙌 약속 완료! 오늘도 편하게 해보자 🤍');
+      }
+    }
+
+    function updateHighFiveUI(pct) {
+      const dadPad = document.getElementById('hf-pad-dad');
+      const kidPad = document.getElementById('hf-pad-kid');
+      const dadState = document.getElementById('hf-dad-state');
+      const kidState = document.getElementById('hf-kid-state');
+      const fill = document.getElementById('hf-bar-fill');
+      if (!dadPad || !kidPad) return;
+      dadPad.classList.toggle('is-active', hfDadDown);
+      kidPad.classList.toggle('is-active', hfKidDown);
+      dadState.textContent = hfDadDown ? '준비 완료! ✨' : '꾹 눌러주세요';
+      kidState.textContent = hfKidDown ? '준비 완료! ✨' : '꾹 눌러주세요';
+      if (fill) fill.style.width = `${Math.round(pct * 100)}%`;
+    }
+
+    function checkHighFiveProgress() {
+      if (hfDadDown && hfKidDown) {
+        if (!hfRaf) {
+          hfStart = performance.now();
+          const step = (now) => {
+            if (!hfDadDown || !hfKidDown) {
+              hfRaf = null;
+              updateHighFiveUI(0);
+              return;
+            }
+            const pct = Math.min(1, (now - hfStart) / HF_HOLD_MS);
+            updateHighFiveUI(pct);
+            if (pct >= 1) {
+              closeHighFiveOverlay(true);
+              return;
+            }
+            hfRaf = requestAnimationFrame(step);
+          };
+          hfRaf = requestAnimationFrame(step);
+        }
+      } else {
+        if (hfRaf) { cancelAnimationFrame(hfRaf); hfRaf = null; }
+        updateHighFiveUI(0);
+      }
+    }
+
+    function setupHighFiveInteraction() {
+      const dadPad = document.getElementById('hf-pad-dad');
+      const kidPad = document.getElementById('hf-pad-kid');
+      if (!dadPad || !kidPad) return;
+
+      const bindPad = (el, who) => {
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          clearTimeout(hfLatchTimer);
+          if (who === 'dad') hfDadDown = true;
+          else hfKidDown = true;
+          SFX.star();
+          updateHighFiveUI(0);
+          checkHighFiveProgress();
+        });
+
+        const release = (e) => {
+          // 마우스 등 싱글 포인터를 위해 한쪽만 눌린 상태면 2.5초간 준비 상태 유지
+          if (e.pointerType === 'mouse' && !(hfDadDown && hfKidDown)) {
+            clearTimeout(hfLatchTimer);
+            hfLatchTimer = setTimeout(() => {
+              hfDadDown = false;
+              hfKidDown = false;
+              updateHighFiveUI(0);
+            }, 2500);
+            return;
+          }
+          if (who === 'dad') hfDadDown = false;
+          else hfKidDown = false;
+          checkHighFiveProgress();
+        };
+
+        el.addEventListener('pointerup', release);
+        el.addEventListener('pointercancel', release);
+        el.addEventListener('contextmenu', (e) => e.preventDefault());
+      };
+
+      bindPad(dadPad, 'dad');
+      bindPad(kidPad, 'kid');
+    }
+
+    /* ── 메인 화면 UI 상태 동기화 ───────────────────────────────── */
+    function applyInteractiveSettingsUI() {
+      const soundBtn = document.getElementById('btn-sound-toggle');
+      const soundIcon = document.getElementById('sound-toggle-icon');
+      if (soundBtn && soundIcon) {
+        soundIcon.textContent = appState.settings.soundEnabled ? '🔊' : '🔇';
+        soundBtn.classList.toggle('is-muted', !appState.settings.soundEnabled);
+      }
+      const holdPill = document.getElementById('stop-hold-pill');
+      const holdBar = document.getElementById('stop-hold-bar');
+      if (holdPill) holdPill.classList.toggle('hidden', !appState.settings.stopHoldEnabled);
+      if (holdBar) holdBar.classList.toggle('hidden', !appState.settings.stopHoldEnabled);
+      renderStudyBlocks();
+      renderRevengeChip();
+      renderBossTray();
+    }
+
     /* =========================================================================
        15. EVENT BINDINGS & INIT
     ========================================================================= */
@@ -2842,11 +4535,80 @@
       };
       document.getElementById('btn-timer-reset').onclick = resetTimer;
 
-      // Main PASS / STOP / Peaceful Complete
-      document.getElementById('btn-pass').onclick = () => openCaptureModal('PASS');
-      document.getElementById('btn-stop').onclick = () => openCaptureModal('STOP');
+      // Main PASS / STOP / Peaceful Complete + V2 Interactive Controls
+      applyInteractiveSettingsUI();
+      setupStopHoldInteraction();
+      setupHighFiveInteraction();
+
+      document.getElementById('btn-pass').onclick = () => {
+        if (appState.settings.quickPassEnabled) {
+          handleQuickPass();
+        } else {
+          openCaptureModal('PASS');
+        }
+      };
       document.getElementById('btn-yellow-card').onclick = handleYellowCard;
-      document.getElementById('btn-complete-normal').onclick = () => endStudySession('complete');
+      document.getElementById('btn-complete-normal').onclick = () => {
+        SFX.complete();
+        launchConfetti(56);
+        showStickerCameo('complete');
+        setTimeout(() => endStudySession('complete'), 340);
+      };
+
+      // Top bar quick tools (Sound toggle, 3-Min Rest, Revenge Chip)
+      document.getElementById('btn-sound-toggle').onclick = async () => {
+        appState.settings.soundEnabled = !appState.settings.soundEnabled;
+        await saveSettings();
+        renderAdminSettingsUI();
+        if (appState.settings.soundEnabled) SFX.star();
+        showToast(appState.settings.soundEnabled ? '🔊 효과음을 켰어요' : '🔇 효과음을 껐어요');
+      };
+      document.getElementById('btn-quick-rest').onclick = startThreeMinRest;
+      document.getElementById('revenge-game-chip').onclick = openRevengeModal;
+      document.getElementById('btn-revenge-close').onclick = () => {
+        document.getElementById('modal-revenge-list').classList.add('hidden');
+      };
+
+      // PASS Quick Bar (사후 사진 첨부)
+      const openQuickAttach = () => {
+        if (quickBarBossId) openCaptureModal('EDIT', quickBarBossId);
+      };
+      document.getElementById('btn-quick-attach').onclick = openQuickAttach;
+      document.getElementById('btn-quick-attach-text').onclick = openQuickAttach;
+      document.getElementById('btn-quick-close').onclick = hidePassQuickBar;
+
+      // STOP Choice Modal
+      document.getElementById('btn-stop-choice-rest').onclick = () => {
+        document.getElementById('modal-stop-choice').classList.add('hidden');
+        startThreeMinRest();
+      };
+      document.getElementById('btn-stop-choice-end').onclick = () => {
+        const wantPhoto = document.getElementById('check-stop-photo').checked;
+        document.getElementById('modal-stop-choice').classList.add('hidden');
+        if (wantPhoto) openCaptureModal('STOP');
+        else startBreatheCooldown('stop');
+      };
+      document.getElementById('btn-stop-choice-cancel').onclick = () => {
+        document.getElementById('modal-stop-choice').classList.add('hidden');
+      };
+
+      // 3-Min Rest Controls
+      document.getElementById('btn-rest-done').onclick = finishThreeMinRest;
+      document.getElementById('btn-rest-plus').onclick = () => {
+        restRemainingSec += 60;
+        updateRestClockUI();
+        showToast('1분 더 늘렸어요');
+      };
+
+      // 20s Breathe Cooldown Controls
+      document.getElementById('btn-breathe-next').onclick = finishBreatheCooldown;
+      document.getElementById('btn-breathe-skip').onclick = finishBreatheCooldown;
+
+      // High-Five Opening
+      document.getElementById('btn-hf-skip').onclick = () => closeHighFiveOverlay(false);
+      if (appState.settings.highfiveEnabled && !appState.sessionHighFiveDone) {
+        openHighFiveOverlay();
+      }
 
       // Capture Modal Events
       document.getElementById('capture-photo-input').onchange = async (e) => {
@@ -2872,7 +4634,7 @@
           showToast('가볍게 다음 문제로 넘어가요');
           if (appState.wasRunningBeforeCapture) startTimer();
         } else if (appState.captureMode === 'STOP') {
-          endStudySession('stop');
+          startBreatheCooldown('stop');
         }
       };
       document.getElementById('btn-capture-close').onclick = () => {
@@ -2884,12 +4646,21 @@
       document.getElementById('btn-mood-back').onclick = resumeStudyFromMood;
       document.getElementById('btn-mood-finish').onclick = () => {
         appState.sessionPassCount = 0;
+        appState.sessionCaughtBosses = [];
+        appState.sessionBlocks = [];
+        appState.sessionRestLeft = 2;
+        appState.sessionHighFiveDone = false;
         appState.sessionYellowCards = 0;
         appState.sessionYellowTimestamps = [];
         updateSessionPill();
+        renderBossTray();
+        renderStudyBlocks();
         renderYellowCardUI();
         resetTimer();
         switchView('study');
+        if (appState.settings.highfiveEnabled) {
+          openHighFiveOverlay();
+        }
       };
 
       // 3×3 기분 스티커(기기 전용)
@@ -2980,6 +4751,39 @@
         renderAdminSettingsUI();
         document.getElementById('input-custom-minutes').value = '';
         showToast(`타이머가 ${val}분으로 설정되었어요`);
+      };
+
+      // V2 Admin Settings Toggles
+      const bindSettingToggle = (btnId, key, onMsg, offMsg) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        el.onclick = async () => {
+          appState.settings[key] = !appState.settings[key];
+          await saveSettings();
+          renderAdminSettingsUI();
+          showToast(appState.settings[key] ? onMsg : offMsg);
+        };
+      };
+      bindSettingToggle('btn-toggle-sound-setting', 'soundEnabled', '🔊 효과음을 켰어요', '🔇 효과음을 껐어요');
+      bindSettingToggle('btn-toggle-quickpass-setting', 'quickPassEnabled', '⚡ PASS 원터치 1초 채집을 켰어요', 'PASS 시 바로 사진 모달을 열도록 바꿨어요');
+      bindSettingToggle('btn-toggle-stophold-setting', 'stopHoldEnabled', '✋ STOP 1초 꾹 누르기를 켰어요', 'STOP을 한 번 탭으로 바꿨어요');
+      bindSettingToggle('btn-toggle-breathe-setting', 'breatheEnabled', '🌬️ 20초 호흡 쿨다운을 켰어요', '호흡 쿨다운을 껐어요');
+      bindSettingToggle('btn-toggle-blocks-setting', 'blocksEnabled', '⭐ 오늘의 블록(별) 바를 켰어요', '오늘의 블록 바를 숨겼어요');
+      bindSettingToggle('btn-toggle-highfive-setting', 'highfiveEnabled', '🙌 시작 양손 하이파이브를 켰어요', '시작 하이파이브를 껐어요');
+
+      document.querySelectorAll('.admin-blocks-btn').forEach((btn) => {
+        btn.onclick = async () => {
+          appState.settings.blocksCount = Number(btn.dataset.blocks) || 4;
+          appState.sessionBlocks = [];
+          await saveSettings();
+          renderAdminSettingsUI();
+          showToast(`오늘의 블록이 ${appState.settings.blocksCount}칸으로 설정되었어요`);
+        };
+      });
+
+      document.getElementById('btn-test-highfive').onclick = () => {
+        switchView('study');
+        openHighFiveOverlay();
       };
 
       // Data Management
