@@ -524,11 +524,19 @@
     }
 
     /* PASS 직후 하단 6초 미니 사진 추가 바 */
+    /* 가운데 정렬(translateX)을 애니메이션이 지우지 않도록 전용 키프레임을 씁니다. */
+    @keyframes quickBarIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
     #pass-quick-bar {
       position: fixed;
       left: 50%;
       bottom: 18px;
       transform: translateX(-50%);
+      animation: quickBarIn 0.22s ease-out both;
+      /* 바가 떠 있는 6초 동안 아래에 깔린 '마무리' 버튼을 누를 수 있게 통과시킵니다. */
+      pointer-events: none;
       z-index: 58;
       width: calc(100% - 28px);
       max-width: 440px;
@@ -544,6 +552,8 @@
       overflow: hidden;
     }
     #pass-quick-bar.hidden { display: none; }
+    #pass-quick-bar > * { pointer-events: auto; }
+    #pass-quick-bar > .ss-quick-progress { pointer-events: none; }
     .ss-quick-progress {
       position: absolute;
       left: 0;
@@ -835,6 +845,15 @@
       #session-boss-tray { margin-top: 8px; padding: 6px 12px; }
       #study-actions > button { min-height: clamp(175px, 37dvh, 300px); }
       .ss-overlay-card { max-width: 520px; padding: 28px 30px; }
+    }
+
+    /* 좁은 폰(390px)에서 👾 채집 배지가 떠도 제목이 잘리지 않게 여백을 줄입니다. */
+    @media (max-width: 400px) {
+      #view-study header h1 { font-size: 18px; }
+      .ss-top-tools { gap: 4px; }
+      .ss-chip-btn { padding: 0 8px; }
+      #btn-open-dad-gate { padding-left: 9px; padding-right: 9px; }
+      #session-boss-pill { padding-left: 6px; padding-right: 6px; }
     }
 
     /* Tailwind의 .hidden(display:none)이 이 페이지 커스텀 컴포넌트의 display 규칙보다
@@ -1704,7 +1723,7 @@
   </div>
 
   <!-- PASS 직후 6초 하단 사진·메모 추가 미니 바 -->
-  <div id="pass-quick-bar" class="hidden animate-fade-in">
+  <div id="pass-quick-bar" class="hidden">
     <button id="btn-quick-attach-text" type="button" class="ss-quick-btn">
       <span>📷</span>
       <span>방금 PASS한 문제, 사진·메모 남길까요?</span>
