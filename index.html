@@ -863,6 +863,533 @@
     .ss-boss-tray.hidden {
       display: none;
     }
+
+    /* =====================================================================
+       STUDY STUDIO V3 — 아빠 공간 캘린더 현황 · 다회차 타임라인 · 가로 확장
+    ===================================================================== */
+    /* 옐로카드 2장 배너가 호흡 쿨다운(z:68)에 가리지 않도록 상향 */
+    #yellow-banner {
+      z-index: 80 !important;
+    }
+
+    /* 메인 화면 오늘 누적 회차 배지 */
+    .ss-today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #E6F9F0;
+      color: #008A4F;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 아빠 공간 4탭 네비게이션 (정적 styles.css에 grid-cols-4가 없을 수 있어 순수 CSS 정의) */
+    .ss-dad-nav {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 5px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+    .ss-dad-nav .dad-tab-btn {
+      padding: 9px 4px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    @media (max-width: 380px) {
+      .ss-dad-nav .dad-tab-btn {
+        font-size: 11.5px;
+        padding: 8px 2px;
+      }
+    }
+
+    /* 아빠 공간 가로/태블릿/PC 레이아웃 확장 */
+    @media (min-width: 820px) {
+      html[data-view="dad"] #app {
+        max-width: 960px;
+      }
+      .ss-overview-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .ss-overview-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+      .ss-mirror-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .ss-mirror-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 819px) {
+      .ss-overview-grid,
+      .ss-overview-col,
+      .ss-mirror-grid,
+      .ss-mirror-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    /* 월간 캘린더 */
+    .ss-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ss-cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ss-cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #F2F4F6;
+      color: #191F28;
+      font-weight: 800;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ss-cal-today-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: #E8F3FF;
+      color: #1B64DA;
+      font-weight: 700;
+      font-size: 12px;
+      border: 0;
+      cursor: pointer;
+    }
+    .ss-cal-month-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #191F28;
+      letter-spacing: -0.02em;
+    }
+
+    /* 월간 요약 칩 바 */
+    .ss-cal-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ss-cal-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #F2F4F6;
+      color: #4E5968;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .ss-cal-stat-pill strong {
+      color: #191F28;
+      font-weight: 800;
+    }
+    .ss-cal-stat-pill.is-blue { background: #E8F3FF; color: #1B64DA; }
+    .ss-cal-stat-pill.is-blue strong { color: #1B64DA; }
+    .ss-cal-stat-pill.is-green { background: #E6F9F0; color: #008A4F; }
+    .ss-cal-stat-pill.is-green strong { color: #008A4F; }
+    .ss-cal-stat-pill.is-amber { background: #FFF5CC; color: #8A6100; }
+    .ss-cal-stat-pill.is-amber strong { color: #8A6100; }
+    .ss-cal-stat-pill.is-red { background: #FFEBEE; color: #D32F2F; }
+    .ss-cal-stat-pill.is-red strong { color: #D32F2F; }
+
+    /* 7열 요일 + 날짜 그리드 */
+    .ss-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8B95A1;
+    }
+    .ss-cal-weekdays span:first-child { color: #F04452; }
+    .ss-cal-weekdays span:last-child { color: #3182F6; }
+
+    .ss-cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .ss-cal-cell {
+      position: relative;
+      min-height: 62px;
+      padding: 5px 3px 4px;
+      border-radius: 13px;
+      background: #F9FAFB;
+      border: 1.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .ss-cal-cell:active { transform: scale(0.96); }
+    .ss-cal-cell.is-empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .ss-cal-cell.has-data {
+      background: #FFFFFF;
+      border-color: #E5E8EB;
+    }
+    .ss-cal-cell.is-today .ss-cal-daynum {
+      background: #191F28;
+      color: #FFFFFF;
+    }
+    .ss-cal-cell.is-selected {
+      background: #EEF5FF;
+      border-color: #3182F6;
+      box-shadow: 0 0 0 2px rgba(49, 130, 246, 0.16);
+    }
+    .ss-cal-cell.needs-heal:not(.is-selected) {
+      border-color: rgba(240, 68, 82, 0.45);
+      background: #FFF9FA;
+    }
+    .ss-cal-cell-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .ss-cal-daynum {
+      width: 21px;
+      height: 21px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #333D4B;
+    }
+    .ss-cal-cell.is-sun .ss-cal-daynum { color: #F04452; }
+    .ss-cal-cell.is-sat .ss-cal-daynum { color: #3182F6; }
+    .ss-cal-cell.is-today .ss-cal-daynum { color: #FFFFFF; }
+
+    /* 다회차 횟수 미니 배지 (×2, ×3) */
+    .ss-cal-multi-badge {
+      position: absolute;
+      right: 1px;
+      top: 0;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 14px;
+    }
+
+    /* 하루 다회차 감정 도트/미니 아이콘 행 */
+    .ss-cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      margin-top: 1px;
+      max-width: 100%;
+    }
+    .ss-mood-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      display: inline-block;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .ss-mood-dot.is-happy { background: #00C471; }
+    .ss-mood-dot.is-neutral { background: #9EA8B3; }
+    .ss-mood-dot.is-sad { background: #F04452; }
+    .ss-cal-more {
+      font-size: 9px;
+      font-weight: 800;
+      color: #4E5968;
+      line-height: 1;
+    }
+
+    /* 캘린더 하단 경고/옐로/미체크 미니 표시 */
+    .ss-cal-flags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 9px;
+      line-height: 1;
+      margin-top: auto;
+    }
+    .ss-flag-dot-uncheck {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #F04452;
+      display: inline-block;
+    }
+    .ss-flag-dot-yellow {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: #F5B800;
+      display: inline-block;
+    }
+
+    .ss-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(229, 232, 235, 0.8);
+      font-size: 11px;
+      font-weight: 600;
+      color: #6B7684;
+    }
+    .ss-cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 선택한 날짜의 다회차 타임라인 카드 */
+    .ss-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ss-session-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ss-session-item {
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: #F9FAFB;
+      border: 1.5px solid #ECEEF0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ss-session-item.needs-heal {
+      background: #FFF9FA;
+      border-color: rgba(240, 68, 82, 0.3);
+    }
+    .ss-session-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ss-round-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #191F28;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ss-session-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ss-mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid #E5E8EB;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4E5968;
+    }
+    .ss-mini-chip.is-yellow {
+      background: #FFF5CC;
+      border-color: #F5D042;
+      color: #8A6100;
+    }
+    .ss-mini-chip.is-note {
+      background: #EEF5FF;
+      border-color: #C9DFFF;
+      color: #1B64DA;
+    }
+    .ss-session-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #E5E8EB;
+    }
+    .ss-open-mirror-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid #D1D6DB;
+      color: #191F28;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ss-del-session-btn {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #8B95A1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ss-del-session-btn:hover {
+      color: #F04452;
+      background: #FFEBEE;
+    }
+
+    /* 기간 토글 (최근 7일 / 선택한 달) */
+    .ss-seg-toggle {
+      display: inline-flex;
+      background: #E5E8EB;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+    }
+    .ss-seg-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6B7684;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .ss-seg-btn.is-active {
+      background: #FFFFFF;
+      color: #191F28;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 7일 다회차 추이 셀 */
+    .ss-trend-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 7px 2px;
+      border-radius: 13px;
+      background: rgba(242, 244, 246, 0.75);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .ss-trend-day-btn.is-selected {
+      background: #EEF5FF;
+      border-color: #3182F6;
+    }
+    .ss-trend-emojis {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 26px;
+    }
+    .ss-trend-count {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #3182F6;
+      line-height: 1.1;
+    }
+
+    /* 언행 거울 회차 메모 칩 & 날짜 그룹 헤더 */
+    .ss-note-chip {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background: #F2F4F6;
+      color: #4E5968;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .ss-note-chip.is-active {
+      background: #E8F3FF;
+      color: #1B64DA;
+      border-color: #3182F6;
+    }
+    .ss-date-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #6B7684;
+      padding: 6px 4px 2px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center">
@@ -876,8 +1403,10 @@
     <section id="view-study" class="flex-1 flex flex-col px-4 pt-4 pb-5 min-h-[100svh]">
       <!-- Top Bar -->
       <header class="flex items-center justify-between mb-2.5 px-1 shrink-0 gap-2">
-        <div class="flex items-center gap-2 min-w-0">
+        <div class="flex items-center gap-1.5 min-w-0">
           <h1 class="text-[19px] font-bold tracking-tight text-toss-text truncate">공부 스튜디오</h1>
+          <!-- 오늘 누적 완료 회차 배지 (1회 이상 완료 시 은은하게 표시) -->
+          <span id="today-session-pill" class="hidden ss-today-pill animate-fade-in">오늘 1회</span>
           <!-- Subtle Boss Counter Badge (Only shown when PASS clicked) -->
           <span id="session-boss-pill" class="hidden px-2.5 py-0.5 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-bold animate-fade-in shrink-0">
             👾 <span id="session-boss-count">0</span>
@@ -1026,7 +1555,7 @@
     </section>
 
     <!-- =========================================================
-         VIEW 3: 아빠 전용 공간 (Father-Only Dashboard)
+         VIEW 3: 아빠 전용 공간 (Father-Only Dashboard — V3 캘린더 & 다회차)
     ========================================================== -->
     <section id="view-dad" class="hidden flex-1 flex flex-col px-4 pt-4 pb-10 animate-fade-in">
       <!-- Dad Header -->
@@ -1034,128 +1563,269 @@
         <div class="flex items-center gap-2">
           <span class="text-lg">🔒</span>
           <h1 class="text-[18px] font-bold text-toss-text">아빠 공간</h1>
+          <span id="dad-unchecked-badge" class="hidden px-2 py-0.5 rounded-full bg-toss-redLight text-toss-red text-[11px] font-bold">미체크 0</span>
         </div>
         <button id="btn-back-to-study" class="btn-press px-3.5 py-2 rounded-full bg-white text-toss-text text-[13px] font-bold shadow-toss border border-toss-border">
           ← 학습 화면으로
         </button>
       </header>
 
-      <!-- Sticky 3-Tab Pill Navigation -->
-      <nav class="sticky top-2 z-20 bg-white/95 backdrop-blur-sm p-1.5 rounded-[18px] shadow-toss grid grid-cols-3 gap-1 mb-5">
-        <button data-tab="mirror" class="dad-tab-btn btn-press py-2.5 rounded-[13px] text-[13px] font-bold bg-toss-text text-white">
-          🪞 언행 거울
+      <!-- Sticky 4-Tab Pill Navigation -->
+      <nav class="ss-dad-nav">
+        <button data-tab="overview" class="dad-tab-btn btn-press bg-toss-text text-white">
+          <span>📅</span><span>현황</span>
         </button>
-        <button data-tab="lab" class="dad-tab-btn btn-press py-2.5 rounded-[13px] text-[13px] font-bold text-toss-sub">
-          🎮 게임 연구소
+        <button data-tab="mirror" class="dad-tab-btn btn-press text-toss-sub">
+          <span>🪞</span><span>언행 거울</span>
         </button>
-        <button data-tab="report" class="dad-tab-btn btn-press py-2.5 rounded-[13px] text-[13px] font-bold text-toss-sub">
-          📊 리포트 & 설정
+        <button data-tab="lab" class="dad-tab-btn btn-press text-toss-sub">
+          <span>🎮</span><span>연구소</span>
+        </button>
+        <button data-tab="settings" class="dad-tab-btn btn-press text-toss-sub">
+          <span>⚙️</span><span>설정</span>
         </button>
       </nav>
 
+      <!-- ==================== TAB 0: 캘린더 & 학습 현황 ==================== -->
+      <div id="dad-tab-overview" class="dad-tab-panel flex flex-col gap-4">
+        <div class="ss-overview-grid">
+          <!-- 좌측 컬럼: 월간 캘린더 + 핵심 지표 -->
+          <div class="ss-overview-col">
+            <!-- 월간 학습·감정 캘린더 -->
+            <div class="toss-card p-5">
+              <div class="ss-cal-header">
+                <div class="ss-cal-nav-group">
+                  <button id="btn-cal-prev" type="button" class="ss-cal-nav-btn btn-press" aria-label="이전 달">‹</button>
+                  <h2 id="cal-month-title" class="ss-cal-month-title">2026년 12월</h2>
+                  <button id="btn-cal-next" type="button" class="ss-cal-nav-btn btn-press" aria-label="다음 달">›</button>
+                </div>
+                <button id="btn-cal-today" type="button" class="ss-cal-today-btn btn-press">오늘</button>
+              </div>
+
+              <!-- 월간 요약 배지 -->
+              <div id="cal-month-summary" class="ss-cal-summary-strip"></div>
+
+              <!-- 요일 헤더 -->
+              <div class="ss-cal-weekdays">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+
+              <!-- 날짜 그리드 -->
+              <div id="cal-days-grid" class="ss-cal-days"></div>
+
+              <!-- 범례 -->
+              <div class="ss-cal-legend">
+                <span class="ss-cal-legend-item"><span class="ss-mood-dot is-happy"></span>좋았어</span>
+                <span class="ss-cal-legend-item"><span class="ss-mood-dot is-neutral"></span>보통</span>
+                <span class="ss-cal-legend-item"><span class="ss-mood-dot is-sad"></span>힘들었어</span>
+                <span class="ss-cal-legend-item"><span class="ss-flag-dot-yellow"></span>옐로카드</span>
+                <span class="ss-cal-legend-item"><span class="ss-flag-dot-uncheck"></span>미체크</span>
+                <span class="ss-cal-legend-item" style="color:#3182F6;font-weight:800;">×2 하루 다회차</span>
+              </div>
+            </div>
+
+            <!-- 기간 선택 + 4 KPI 카드 -->
+            <div class="flex items-center justify-between px-1">
+              <span id="kpi-period-title" class="text-[14px] font-bold text-toss-text">핵심 지표</span>
+              <div class="ss-seg-toggle">
+                <button type="button" data-period="7d" class="kpi-period-btn ss-seg-btn is-active">최근 7일</button>
+                <button type="button" data-period="month" class="kpi-period-btn ss-seg-btn">선택한 달</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="toss-card p-3.5 flex flex-col justify-between">
+                <div class="text-[11px] font-bold text-toss-sub leading-tight">🛑 비난 전<br />멈춤/PASS</div>
+                <div id="kpi-calm-stops" class="text-[22px] font-bold text-toss-blue mt-2">0회</div>
+                <div id="kpi-calm-note" class="text-[10.5px] font-semibold text-toss-muted leading-tight mt-0.5">자가체크 완료 기준</div>
+              </div>
+              <div class="toss-card p-3.5 flex flex-col justify-between">
+                <div class="text-[11px] font-bold text-toss-sub leading-tight">🟨 목소리<br />옐로카드</div>
+                <div id="kpi-yellow-cards" class="text-[22px] font-bold text-[#B88600] mt-2">0장</div>
+                <div id="kpi-yellow-stops" class="text-[10.5px] font-semibold text-toss-muted leading-tight mt-0.5">스탑 0회</div>
+              </div>
+              <div class="toss-card p-3.5 flex flex-col justify-between">
+                <div class="text-[11px] font-bold text-toss-sub leading-tight">🩹 관계 회복<br />완료율</div>
+                <div id="kpi-recovery-rate" class="text-[22px] font-bold text-toss-green mt-2">100%</div>
+                <div id="kpi-recovery-sub" class="text-[10.5px] font-semibold text-toss-muted leading-tight mt-0.5">회복 필요 0건</div>
+              </div>
+              <div class="toss-card p-3.5 flex flex-col justify-between">
+                <div class="text-[11px] font-bold text-toss-sub leading-tight">🎮 소재 /<br />통과 완료</div>
+                <div id="kpi-boss-clear" class="text-[22px] font-bold text-toss-text mt-2">0/0</div>
+                <div id="kpi-session-total" class="text-[10.5px] font-semibold text-toss-muted leading-tight mt-0.5">총 0회차 공부</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측 컬럼: 선택한 날짜 다회차 타임라인 + 7일 추이 + 막힘 유형 -->
+          <div class="ss-overview-col">
+            <!-- 선택한 날짜의 다회차 타임라인 -->
+            <div class="toss-card p-5">
+              <div class="ss-day-header">
+                <div>
+                  <h3 id="cal-day-title" class="text-[16px] font-bold text-toss-text">오늘 학습 기록</h3>
+                  <p id="cal-day-subtitle" class="text-[12px] text-toss-muted mt-0.5">날짜를 누르면 회차별 기록이 펼쳐져요</p>
+                </div>
+                <span id="cal-day-count-badge" class="px-2.5 py-1 rounded-full bg-toss-blueLight text-toss-blue text-[12px] font-extrabold shrink-0">0회</span>
+              </div>
+              <div id="cal-day-timeline" class="ss-session-timeline"></div>
+            </div>
+
+            <!-- 7-Day Multi-Session Child Mood Trend -->
+            <div class="toss-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[15px] font-bold text-toss-text">최근 7일 감정 추이 (다회차)</h3>
+                <span class="text-[11px] text-toss-muted">탭하면 날짜 이동</span>
+              </div>
+              <div id="report-mood-strip" class="grid grid-cols-7 gap-1.5 mb-3"></div>
+              <div id="report-mood-bar" class="w-full h-2.5 rounded-full bg-toss-bg overflow-hidden flex mb-2"></div>
+              <div id="report-mood-legend" class="flex items-center justify-between text-[12px] text-toss-sub font-medium"></div>
+            </div>
+
+            <!-- Top Friction Tags -->
+            <div class="toss-card p-5">
+              <h3 class="text-[15px] font-bold text-toss-text mb-1">반복되는 막힘 유형</h3>
+              <p class="text-[12px] text-toss-muted mb-4">다음에 어떤 미니게임을 만들면 좋을지 한눈에 봐요</p>
+              <div id="report-tags-chart" class="flex flex-col gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ==================== TAB 1: 언행 거울 ==================== -->
-      <div id="dad-tab-mirror" class="dad-tab-panel flex flex-col gap-4">
+      <div id="dad-tab-mirror" class="dad-tab-panel hidden flex flex-col gap-4">
         <div id="mirror-empty" class="hidden toss-card p-8 text-center">
           <div class="text-4xl mb-3">🌱</div>
           <h3 class="text-[17px] font-bold text-toss-text">아직 완료된 학습 기록이 없어요</h3>
           <p class="text-[14px] text-toss-muted mt-1.5">학습을 마치고 아이가 기분을 선택하면<br />이곳에서 오늘의 언행과 마음을 돌아볼 수 있어요.</p>
         </div>
 
-        <div id="mirror-content" class="flex flex-col gap-4">
-          <!-- Session Summary -->
-          <div class="toss-card p-4 flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <span id="mirror-session-date" class="text-[14px] font-bold text-toss-text">오늘</span>
-                <span id="mirror-session-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-toss-redLight text-toss-red">STOP 종료</span>
+        <div id="mirror-content" class="ss-mirror-grid">
+          <!-- 좌측 컬럼: 선택 회차 상세 · 마음 하트 · 자가 체크 · 회복 미션 -->
+          <div class="ss-mirror-col">
+            <!-- Session Summary -->
+            <div class="toss-card p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="mirror-session-round" class="ss-round-badge">1회차</span>
+                    <span id="mirror-session-date" class="text-[14px] font-bold text-toss-text">오늘</span>
+                    <span id="mirror-session-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-toss-redLight text-toss-red">STOP 종료</span>
+                  </div>
+                  <div id="mirror-session-meta" class="text-[12px] text-toss-muted mt-1.5">PASS 0회</div>
+                  <div id="mirror-session-blocks" class="hidden flex items-center gap-1 mt-2 text-[12px] font-bold text-toss-sub"></div>
+                </div>
+                <div class="flex flex-col items-center bg-toss-bg px-3 py-1.5 rounded-[14px] shrink-0">
+                  <span class="text-[10px] font-semibold text-toss-muted">아이 기분</span>
+                  <span id="mirror-child-emoji" class="text-2xl leading-tight mt-0.5">😊</span>
+                  <span id="mirror-child-label" class="hidden text-[10px] font-bold text-toss-sub mt-0.5"></span>
+                </div>
               </div>
-              <div id="mirror-session-meta" class="text-[12px] text-toss-muted mt-1">PASS 0회</div>
+
+              <!-- 이 회차 메모 / 과목 (다회차 구분용) -->
+              <div class="mt-3 pt-3 border-t border-toss-border/70">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11.5px] font-bold text-toss-sub">📝 이 회차 공부 내용 (다회차 구분)</span>
+                  <button id="btn-delete-current-session" type="button" class="ss-del-session-btn" style="padding:2px 6px;font-size:11.5px;">🗑️ 이 기록 삭제</button>
+                </div>
+                <div id="mirror-note-chips" class="flex flex-wrap gap-1.5 mb-2"></div>
+                <input id="input-session-note" type="text" placeholder="예: 수학 받아내림 1장 / 영어 단어 10개" class="w-full px-3 py-2 rounded-[12px] bg-toss-bg text-[13px] text-toss-text placeholder-toss-muted focus:outline-none focus:ring-2 focus:ring-toss-blue" />
+              </div>
+
+              <!-- 이 회차에 잡은 보스 -->
+              <div id="mirror-caught-bosses-wrap" class="hidden mt-3 pt-3 border-t border-toss-border/70">
+                <div class="text-[11.5px] font-bold text-toss-sub mb-1.5">👾 이 회차에 포획한 보스</div>
+                <div id="mirror-caught-bosses" class="flex flex-wrap gap-1.5"></div>
+              </div>
             </div>
-            <div class="flex flex-col items-center bg-toss-bg px-3 py-1.5 rounded-[14px] shrink-0">
-              <span class="text-[10px] font-semibold text-toss-muted">아이 기분</span>
-              <span id="mirror-child-emoji" class="text-2xl leading-tight mt-0.5">😊</span>
-              <span id="mirror-child-label" class="hidden text-[10px] font-bold text-toss-sub mt-0.5"></span>
+
+            <!-- Interactive SVG Heart Visualization -->
+            <div class="toss-card p-6 flex flex-col items-center text-center">
+              <div class="text-[13px] font-bold text-toss-muted mb-2">아이의 마음 하트</div>
+              <div class="relative w-40 h-40 flex items-center justify-center my-1">
+                <svg id="heart-svg" viewBox="0 0 200 200" class="w-full h-full animate-heart-pulse">
+                  <defs>
+                    <linearGradient id="heartGradHealthy" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF758C" />
+                      <stop offset="100%" stop-color="#FF7EB3" />
+                    </linearGradient>
+                    <radialGradient id="bruiseGrad" cx="62%" cy="45%" r="44%">
+                      <stop offset="0%" stop-color="#5B4B8A" stop-opacity="0.85" />
+                      <stop offset="55%" stop-color="#4A55A2" stop-opacity="0.48" />
+                      <stop offset="100%" stop-color="#4A55A2" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="healGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFD966" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#FFD966" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle id="heart-heal-aura" cx="100" cy="105" r="85" fill="url(#healGlow)" opacity="0" class="heart-element" />
+                  <path id="heart-base" d="M100 172 C100 172 28 124 28 72 C28 45 49 28 72 28 C86 28 95 36 100 45 C105 36 114 28 128 28 C151 28 172 45 172 72 C172 124 100 172 100 172 Z" fill="url(#heartGradHealthy)" class="heart-element" />
+                  <path d="M52 62 C52 50 61 43 72 43" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
+                  <path id="heart-bruise" d="M100 172 C100 172 28 124 28 72 C28 45 49 28 72 28 C86 28 95 36 100 45 C105 36 114 28 128 28 C151 28 172 45 172 72 C172 124 100 172 100 172 Z" fill="url(#bruiseGrad)" opacity="0" class="heart-element" />
+                  <path id="heart-crack" d="M104 68 L94 88 L108 104 L96 126" fill="none" stroke="#2D234A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0" class="heart-element" />
+                  <g id="heart-sparkles" opacity="0" class="heart-element">
+                    <path d="M40 35 L43 43 L51 46 L43 49 L40 57 L37 49 L29 46 L37 43 Z" fill="#FFB800" />
+                    <path d="M162 42 L164 48 L170 50 L164 52 L162 58 L160 52 L154 50 L160 48 Z" fill="#FFB800" />
+                    <circle cx="155" cy="140" r="4" fill="#FFD966" />
+                  </g>
+                </svg>
+              </div>
+              <div id="heart-status-label" class="text-[16px] font-bold text-toss-text mt-1">맑고 편안한 마음</div>
+              <p id="heart-status-sub" class="text-[13px] text-toss-muted mt-1">오늘 아이와 안전한 공부 시간을 보냈어요</p>
+            </div>
+
+            <!-- 아빠 자가 체크 (Auto-saves on toggle) -->
+            <div class="toss-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-[15px] font-bold text-toss-text">아빠 자가 체크 (오늘 나의 언행)</h3>
+                <span class="text-[11px] font-semibold text-toss-muted">자동 저장됨</span>
+              </div>
+
+              <div class="mb-4">
+                <div class="text-[12px] font-bold text-toss-red mb-2">경고 신호 (마음에 멍이 들어요)</div>
+                <div id="check-warnings" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div>
+                <div class="text-[12px] font-bold text-[#008A4F] mb-2">긍정 행동 (마음이 밝아져요)</div>
+                <div id="check-positives" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <!-- 관계 회복 미션 -->
+            <div id="recovery-card" class="toss-card p-5 border-2 border-transparent transition-colors">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-[15px] font-bold text-toss-text flex items-center gap-1.5">
+                  <span>🩹</span>
+                  <span>관계 회복 미션</span>
+                </h3>
+                <span id="recovery-progress-badge" class="text-[12px] font-bold text-toss-blue bg-toss-blueLight px-2.5 py-0.5 rounded-full">0 / 3</span>
+              </div>
+              <!-- Progress Bar -->
+              <div class="w-full h-2 bg-toss-bg rounded-full overflow-hidden mb-3">
+                <div id="recovery-progress-bar" class="h-full bg-toss-green rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p class="text-[13px] text-toss-sub mb-3.5">자책 대신 바로 행동으로 안아주세요. 체크할수록 마음의 멍이 실시간으로 옅어집니다.</p>
+              <div id="recovery-list" class="flex flex-col gap-2.5"></div>
             </div>
           </div>
 
-          <!-- Interactive SVG Heart Visualization -->
-          <div class="toss-card p-6 flex flex-col items-center text-center">
-            <div class="text-[13px] font-bold text-toss-muted mb-2">아이의 마음 하트</div>
-            <div class="relative w-40 h-40 flex items-center justify-center my-1">
-              <svg id="heart-svg" viewBox="0 0 200 200" class="w-full h-full animate-heart-pulse">
-                <defs>
-                  <linearGradient id="heartGradHealthy" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FF758C" />
-                    <stop offset="100%" stop-color="#FF7EB3" />
-                  </linearGradient>
-                  <radialGradient id="bruiseGrad" cx="62%" cy="45%" r="44%">
-                    <stop offset="0%" stop-color="#5B4B8A" stop-opacity="0.85" />
-                    <stop offset="55%" stop-color="#4A55A2" stop-opacity="0.48" />
-                    <stop offset="100%" stop-color="#4A55A2" stop-opacity="0" />
-                  </radialGradient>
-                  <radialGradient id="healGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#FFD966" stop-opacity="0.6" />
-                    <stop offset="100%" stop-color="#FFD966" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <circle id="heart-heal-aura" cx="100" cy="105" r="85" fill="url(#healGlow)" opacity="0" class="heart-element" />
-                <path id="heart-base" d="M100 172 C100 172 28 124 28 72 C28 45 49 28 72 28 C86 28 95 36 100 45 C105 36 114 28 128 28 C151 28 172 45 172 72 C172 124 100 172 100 172 Z" fill="url(#heartGradHealthy)" class="heart-element" />
-                <path d="M52 62 C52 50 61 43 72 43" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
-                <path id="heart-bruise" d="M100 172 C100 172 28 124 28 72 C28 45 49 28 72 28 C86 28 95 36 100 45 C105 36 114 28 128 28 C151 28 172 45 172 72 C172 124 100 172 100 172 Z" fill="url(#bruiseGrad)" opacity="0" class="heart-element" />
-                <path id="heart-crack" d="M104 68 L94 88 L108 104 L96 126" fill="none" stroke="#2D234A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0" class="heart-element" />
-                <g id="heart-sparkles" opacity="0" class="heart-element">
-                  <path d="M40 35 L43 43 L51 46 L43 49 L40 57 L37 49 L29 46 L37 43 Z" fill="#FFB800" />
-                  <path d="M162 42 L164 48 L170 50 L164 52 L162 58 L160 52 L154 50 L160 48 Z" fill="#FFB800" />
-                  <circle cx="155" cy="140" r="4" fill="#FFD966" />
-                </g>
-              </svg>
+          <!-- 우측 컬럼: 날짜별 그룹핑된 지난 학습 기록 -->
+          <div class="ss-mirror-col">
+            <div class="toss-card p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-[15px] font-bold text-toss-text">날짜별 학습 기록</h3>
+                <div class="ss-seg-toggle">
+                  <button type="button" data-mfilter="all" class="mirror-filter-btn ss-seg-btn is-active">전체</button>
+                  <button type="button" data-mfilter="unchecked" class="mirror-filter-btn ss-seg-btn">미체크</button>
+                </div>
+              </div>
+              <div id="past-sessions-list" class="flex flex-col gap-2"></div>
+              <button id="btn-mirror-load-more" type="button" class="hidden btn-press mt-3 w-full py-2.5 rounded-[12px] bg-toss-bg text-toss-sub text-[12.5px] font-bold">
+                이전 기록 더 보기
+              </button>
             </div>
-            <div id="heart-status-label" class="text-[16px] font-bold text-toss-text mt-1">맑고 편안한 마음</div>
-            <p id="heart-status-sub" class="text-[13px] text-toss-muted mt-1">오늘 아이와 안전한 공부 시간을 보냈어요</p>
-          </div>
-
-          <!-- 아빠 자가 체크 (Auto-saves on toggle) -->
-          <div class="toss-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-[15px] font-bold text-toss-text">아빠 자가 체크 (오늘 나의 언행)</h3>
-              <span class="text-[11px] font-semibold text-toss-muted">자동 저장됨</span>
-            </div>
-
-            <div class="mb-4">
-              <div class="text-[12px] font-bold text-toss-red mb-2">경고 신호 (마음에 멍이 들어요)</div>
-              <div id="check-warnings" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div>
-              <div class="text-[12px] font-bold text-[#008A4F] mb-2">긍정 행동 (마음이 밝아져요)</div>
-              <div id="check-positives" class="flex flex-wrap gap-2"></div>
-            </div>
-          </div>
-
-          <!-- 관계 회복 미션 -->
-          <div id="recovery-card" class="toss-card p-5 border-2 border-transparent transition-colors">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-[15px] font-bold text-toss-text flex items-center gap-1.5">
-                <span>🩹</span>
-                <span>관계 회복 미션</span>
-              </h3>
-              <span id="recovery-progress-badge" class="text-[12px] font-bold text-toss-blue bg-toss-blueLight px-2.5 py-0.5 rounded-full">0 / 3</span>
-            </div>
-            <!-- Progress Bar -->
-            <div class="w-full h-2 bg-toss-bg rounded-full overflow-hidden mb-3">
-              <div id="recovery-progress-bar" class="h-full bg-toss-green rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p class="text-[13px] text-toss-sub mb-3.5">자책 대신 바로 행동으로 안아주세요. 체크할수록 마음의 멍이 실시간으로 옅어집니다.</p>
-            <div id="recovery-list" class="flex flex-col gap-2.5"></div>
-          </div>
-
-          <!-- Past Sessions -->
-          <div class="toss-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-[15px] font-bold text-toss-text">지난 학습 기록</h3>
-              <span class="text-[12px] text-toss-muted">탭하여 전환</span>
-            </div>
-            <div id="past-sessions-list" class="flex flex-col gap-2"></div>
           </div>
         </div>
       </div>
@@ -1218,8 +1888,8 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 3: 리포트 & 설정 ==================== -->
-      <div id="dad-tab-report" class="dad-tab-panel hidden flex flex-col gap-4">
+      <!-- ==================== TAB 3: 설정 & 동기화 ==================== -->
+      <div id="dad-tab-settings" class="dad-tab-panel hidden flex flex-col gap-4">
         <!-- Admin Settings Card (Timer Toggle OFF by default) -->
         <div class="toss-card p-5">
           <div class="flex items-center justify-between">
@@ -1359,48 +2029,6 @@
           </div>
         </div>
 
-        <!-- Weekly Report Header -->
-        <div class="flex items-center justify-between px-1 pt-1">
-          <span class="text-[14px] font-bold text-toss-text">주간 리포트 (최근 7일)</span>
-          <span class="text-[12px] text-toss-muted">정답률은 기록하지 않아요</span>
-        </div>
-
-        <!-- 4 KPI Cards -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="toss-card p-3.5 flex flex-col justify-between">
-            <div class="text-[11px] font-bold text-toss-sub leading-tight">🛑 비난 전<br />멈춤/PASS</div>
-            <div id="kpi-calm-stops" class="text-[22px] font-bold text-toss-blue mt-2">0회</div>
-          </div>
-          <div class="toss-card p-3.5 flex flex-col justify-between">
-            <div class="text-[11px] font-bold text-toss-sub leading-tight">🟨 목소리<br />옐로카드</div>
-            <div id="kpi-yellow-cards" class="text-[22px] font-bold text-[#B88600] mt-2">0장</div>
-            <div id="kpi-yellow-stops" class="text-[10.5px] font-semibold text-toss-muted leading-tight mt-0.5">스탑 0회</div>
-          </div>
-          <div class="toss-card p-3.5 flex flex-col justify-between">
-            <div class="text-[11px] font-bold text-toss-sub leading-tight">🩹 관계 회복<br />완료율</div>
-            <div id="kpi-recovery-rate" class="text-[22px] font-bold text-toss-green mt-2">100%</div>
-          </div>
-          <div class="toss-card p-3.5 flex flex-col justify-between">
-            <div class="text-[11px] font-bold text-toss-sub leading-tight">🎮 소재 /<br />통과 완료</div>
-            <div id="kpi-boss-clear" class="text-[22px] font-bold text-toss-text mt-2">0/0</div>
-          </div>
-        </div>
-
-        <!-- 7-Day Child Mood Trend -->
-        <div class="toss-card p-5">
-          <h3 class="text-[15px] font-bold text-toss-text mb-3">아이 기분 추이 (7일)</h3>
-          <div id="report-mood-strip" class="grid grid-cols-7 gap-1.5 mb-3"></div>
-          <div id="report-mood-bar" class="w-full h-2.5 rounded-full bg-toss-bg overflow-hidden flex mb-2"></div>
-          <div id="report-mood-legend" class="flex items-center justify-between text-[12px] text-toss-sub font-medium"></div>
-        </div>
-
-        <!-- Top Friction Tags -->
-        <div class="toss-card p-5">
-          <h3 class="text-[15px] font-bold text-toss-text mb-1">반복되는 막힘 유형</h3>
-          <p class="text-[12px] text-toss-muted mb-4">다음에 어떤 미니게임을 만들면 좋을지 한눈에 봐요</p>
-          <div id="report-tags-chart" class="flex flex-col gap-3"></div>
-        </div>
-
         <!-- ☁️ 아이패드·폰 자동 동기화 -->
         <div class="toss-card p-5">
           <div class="flex items-start justify-between gap-2 mb-1">
@@ -1457,7 +2085,7 @@
           </label>
           <div class="flex items-center justify-between pt-2.5 border-t border-toss-border/70">
             <button id="btn-seed-sample" class="btn-press text-[12px] font-bold text-toss-blue py-1">
-              ✨ 샘플 데이터 체험
+              ✨ 샘플 데이터 체험 (다회차 포함)
             </button>
             <button id="btn-clear-all" class="btn-press text-[12px] font-semibold text-toss-muted hover:text-toss-red py-1">
               전체 초기화
@@ -1852,7 +2480,13 @@
       wasRunningBeforeCapture: false,
 
       // Dad Dashboard
-      activeDadTab: 'mirror',
+      activeDadTab: 'overview',
+      calendarYear: new Date().getFullYear(),
+      calendarMonth: new Date().getMonth(), // 0-indexed
+      selectedDateKey: '', // YYYY-MM-DD
+      kpiPeriod: '7d', // '7d' | 'month'
+      mirrorFilter: 'all', // 'all' | 'unchecked'
+      mirrorShowCount: 20,
       sessions: [],
       bosses: [],
       selectedSessionId: null,
@@ -2035,6 +2669,82 @@
       return `${d.getMonth() + 1}/${d.getDate()}`;
     }
 
+    function formatTimeOnly(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function dateKeyFromDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function dateKeyFromTs(ts) {
+      return dateKeyFromDate(new Date(ts));
+    }
+
+    function todayDateKey() {
+      return dateKeyFromDate(new Date());
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = String(key || '').split('-').map(Number);
+      return new Date(y || 2026, (m || 1) - 1, d || 1);
+    }
+
+    function formatDateKeyLabel(key) {
+      const d = parseDateKey(key);
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const isToday = key === todayDateKey();
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 (${dayNames[d.getDay()]})${isToday ? ' · 오늘' : ''}`;
+    }
+
+    // 하루 다회차 순서(1회차, 2회차, 3회차)를 시간 오름차순으로 계산
+    function getSessionsByDateMap() {
+      const map = new Map();
+      const asc = [...appState.sessions].sort((a, b) => a.timestamp - b.timestamp);
+      for (const s of asc) {
+        const k = dateKeyFromTs(s.timestamp);
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(s);
+      }
+      return map;
+    }
+
+    function getSessionRoundInfo(session) {
+      if (!session) return { round: 1, total: 1 };
+      const key = dateKeyFromTs(session.timestamp);
+      const dayList = appState.sessions
+        .filter((s) => dateKeyFromTs(s.timestamp) === key)
+        .sort((a, b) => a.timestamp - b.timestamp);
+      const idx = dayList.findIndex((s) => s.id === session.id);
+      return { round: idx >= 0 ? idx + 1 : 1, total: Math.max(1, dayList.length) };
+    }
+
+    function renderBlocksMiniHtml(blocks) {
+      if (!Array.isArray(blocks) || blocks.length === 0) return '';
+      const filled = blocks.filter((b) => b && b !== 'empty').length;
+      const icons = blocks.map((b) => (b === 'star' ? '⭐' : b === 'boss' ? '👾' : '○')).join('');
+      return `<span class="ss-mini-chip">${icons} <span>${filled}/${blocks.length}</span></span>`;
+    }
+
+    function renderTodaySessionPill() {
+      const el = document.getElementById('today-session-pill');
+      if (!el) return;
+      const todayKey = todayDateKey();
+      const count = appState.sessions.filter((s) => dateKeyFromTs(s.timestamp) === todayKey).length;
+      if (count > 0) {
+        el.textContent = `오늘 ${count}회 완료`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    const QUICK_NOTE_CHIPS = ['수학 연산', '수학 문장제', '국어·읽기', '받아쓰기', '영어', '독서'];
+
     function uid() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
@@ -2159,13 +2869,13 @@
     /* =========================================================================
        4. NAVIGATION, SETTINGS & DATA SYNC
     ========================================================================= */
-    function switchView(viewName) {
-      document.documentElement.dataset.view = viewName;   // 가로 와이드 레이아웃은 공부·마음 화면에서만
+    function switchView(viewName, opts) {
+      document.documentElement.dataset.view = viewName;   // 가로 와이드 레이아웃은 공부·마음·아빠 화면별 최적화
       ['study', 'mood', 'dad'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
       document.body.classList.toggle('ss-yellow-tint', viewName === 'study' && appState.sessionYellowCards >= 1);
-      hideYellowBanner();
+      if (!(opts && opts.keepYellowBanner)) hideYellowBanner();
       if (viewName !== 'study') hidePassQuickBar();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -2222,8 +2932,14 @@
         appState.sessions = sessions.filter((r) => r && !r.deleted).sort((a, b) => b.timestamp - a.timestamp);
         appState.bosses = bosses.filter((r) => r && !r.deleted).sort((a, b) => b.timestamp - a.timestamp);
 
-        const hasUnchecked = appState.sessions.some((s) => !s.dadChecked);
-        document.getElementById('dad-badge-dot').classList.toggle('hidden', !hasUnchecked);
+        const uncheckedCount = appState.sessions.filter((s) => !s.dadChecked).length;
+        document.getElementById('dad-badge-dot').classList.toggle('hidden', uncheckedCount === 0);
+        const dadUncheckedBadge = document.getElementById('dad-unchecked-badge');
+        if (dadUncheckedBadge) {
+          dadUncheckedBadge.textContent = `미체크 ${uncheckedCount}`;
+          dadUncheckedBadge.classList.toggle('hidden', uncheckedCount === 0);
+        }
+        renderTodaySessionPill();
         renderRevengeChip();
         renderBossTray();
       } catch (err) {
@@ -2300,7 +3016,7 @@
       document.getElementById('mood-step-select').classList.remove('hidden');
       document.getElementById('mood-step-thanks').classList.add('hidden');
       document.getElementById('btn-mood-back').classList.remove('hidden');
-      switchView('mood');
+      switchView('mood', { keepYellowBanner: endedBy === 'yellow_stop' });
     }
 
     /* 마음 선택 화면에서 돌아가기 — 세션(PASS·옐로카드)은 그대로 이어서 */
@@ -2551,6 +3267,9 @@
         passCount: appState.sessionPassCount,
         yellowCards: appState.sessionYellowCards,
         yellowCardTimes: [...appState.sessionYellowTimestamps],
+        blocks: appState.settings.blocksEnabled ? [...appState.sessionBlocks] : [],
+        caughtBossIds: [...appState.sessionCaughtBosses],
+        note: '',
         childMood: mood.tone || 'neutral',
         moodLabel: mood.label || '',
         moodEmoji: mood.stickerIndex == null ? (mood.emoji || '') : '',
@@ -2574,25 +3293,453 @@
     }
 
     /* =========================================================================
-       8. DAD DASHBOARD — TAB 1: 언행 거울 (Auto-Save)
+       8. DAD DASHBOARD — 탭 전환 · TAB 0 (캘린더 현황) · TAB 1 (언행 거울)
     ========================================================================= */
     function switchDadTab(tabName) {
-      appState.activeDadTab = tabName;
+      const normalized = tabName === 'report' ? 'overview' : tabName;
+      appState.activeDadTab = normalized;
       document.querySelectorAll('.dad-tab-btn').forEach((btn) => {
-        const active = btn.dataset.tab === tabName;
+        const active = btn.dataset.tab === normalized;
         btn.classList.toggle('bg-toss-text', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-toss-sub', !active);
       });
       document.querySelectorAll('.dad-tab-panel').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.id !== `dad-tab-${tabName}`);
+        panel.classList.toggle('hidden', panel.id !== `dad-tab-${normalized}`);
       });
 
-      if (tabName === 'mirror') renderMirrorTab();
-      if (tabName === 'lab') renderLabTab();
-      if (tabName === 'report') renderReportTab();
+      if (normalized === 'overview') renderOverviewTab();
+      if (normalized === 'mirror') renderMirrorTab();
+      if (normalized === 'lab') renderLabTab();
+      if (normalized === 'settings') renderSettingsTab();
     }
 
+    async function deleteSessionById(sessionId) {
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) return;
+      const rInfo = getSessionRoundInfo(session);
+      const ok = await showConfirmModal(
+        '이 학습 기록을 삭제할까요?',
+        `${formatDateTime(session.timestamp)} (${rInfo.round}회차) 기록이 삭제됩니다. 되돌릴 수 없어요.`,
+        '삭제'
+      );
+      if (!ok) return;
+      await DB.put('sessions', { ...session, deleted: true, updatedAt: Date.now() });
+      if (appState.selectedSessionId === sessionId) appState.selectedSessionId = null;
+      await refreshData();
+      queueSync();
+      renderOverviewTab();
+      renderMirrorTab();
+      showToast('학습 기록을 삭제했어요');
+    }
+
+    async function updateSessionNote(sessionId, noteText) {
+      const session = appState.sessions.find((s) => s.id === sessionId);
+      if (!session) return;
+      const clean = String(noteText || '').trim();
+      if ((session.note || '') === clean) return;
+      session.note = clean;
+      session.updatedAt = Date.now();
+      await DB.put('sessions', session);
+      await refreshData();
+      queueSync();
+    }
+
+    /* ── TAB 0: 캘린더 & 현황 ─────────────────────────────────── */
+    function renderOverviewTab() {
+      if (!appState.selectedDateKey) {
+        appState.selectedDateKey = appState.sessions.length > 0
+          ? dateKeyFromTs(appState.sessions[0].timestamp)
+          : todayDateKey();
+        const selD = parseDateKey(appState.selectedDateKey);
+        appState.calendarYear = selD.getFullYear();
+        appState.calendarMonth = selD.getMonth();
+      }
+      renderCalendar();
+      renderDayDetail(appState.selectedDateKey);
+      renderKpiAndTrends();
+    }
+
+    function renderCalendar() {
+      const year = appState.calendarYear;
+      const month = appState.calendarMonth;
+      const titleEl = document.getElementById('cal-month-title');
+      const summaryEl = document.getElementById('cal-month-summary');
+      const gridEl = document.getElementById('cal-days-grid');
+      if (!titleEl || !summaryEl || !gridEl) return;
+
+      titleEl.textContent = `${year}년 ${month + 1}월`;
+
+      const byDate = getSessionsByDateMap();
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+
+      // 해당 월 통계
+      let studyDays = 0;
+      let totalSessions = 0;
+      let happyCount = 0;
+      let yellowTotal = 0;
+      let unhealedCount = 0;
+      for (const [k, list] of byDate.entries()) {
+        if (!k.startsWith(monthPrefix)) continue;
+        studyDays += 1;
+        totalSessions += list.length;
+        for (const s of list) {
+          if (toneForSession(s) === 'happy') happyCount += 1;
+          yellowTotal += (s.yellowCards || 0);
+          const needsHeal = (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0;
+          const healed = s.recoveries && s.recoveries.length >= 2;
+          if (needsHeal && !healed) unhealedCount += 1;
+        }
+      }
+      const happyPct = totalSessions > 0 ? Math.round((happyCount / totalSessions) * 100) : 0;
+
+      summaryEl.innerHTML = `
+        <span class="ss-cal-stat-pill is-blue">공부한 날 <strong>${studyDays}일</strong></span>
+        <span class="ss-cal-stat-pill">총 <strong>${totalSessions}회차</strong></span>
+        ${totalSessions > 0 ? `<span class="ss-cal-stat-pill is-green">😊 <strong>${happyPct}%</strong></span>` : ''}
+        ${yellowTotal > 0 ? `<span class="ss-cal-stat-pill is-amber">🟨 <strong>${yellowTotal}장</strong></span>` : ''}
+        ${unhealedCount > 0 ? `<span class="ss-cal-stat-pill is-red">미회복 <strong>${unhealedCount}건</strong></span>` : ''}
+      `;
+
+      const firstDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = todayDateKey();
+
+      const cells = [];
+      for (let i = 0; i < firstDow; i += 1) {
+        cells.push('<div class="ss-cal-cell is-empty"></div>');
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const d = new Date(year, month, day);
+        const dow = d.getDay();
+        const key = dateKeyFromDate(d);
+        const list = byDate.get(key) || [];
+        const hasData = list.length > 0;
+        const isToday = key === todayKey;
+        const isSelected = key === appState.selectedDateKey;
+        const hasYellow = list.some((s) => (s.yellowCards || 0) > 0);
+        const hasUnchecked = list.some((s) => !s.dadChecked);
+        const hasUnhealed = list.some((s) => {
+          const needsHeal = (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0;
+          return needsHeal && !(s.recoveries && s.recoveries.length >= 2);
+        });
+
+        const cls = [
+          'ss-cal-cell',
+          hasData ? 'has-data' : '',
+          isToday ? 'is-today' : '',
+          isSelected ? 'is-selected' : '',
+          hasUnhealed ? 'needs-heal' : '',
+          dow === 0 ? 'is-sun' : '',
+          dow === 6 ? 'is-sat' : ''
+        ].filter(Boolean).join(' ');
+
+        const dotsHtml = hasData
+          ? `<div class="ss-cal-dots">${list.slice(0, 3).map((s) => {
+              const t = toneForSession(s);
+              return `<span class="ss-mood-dot is-${t}" title="${escapeHtml(moodLabelForSession(s))}"></span>`;
+            }).join('')}${list.length > 3 ? `<span class="ss-cal-more">+${list.length - 3}</span>` : ''}</div>`
+          : '';
+
+        const flagsHtml = (hasYellow || hasUnchecked)
+          ? `<div class="ss-cal-flags">${hasYellow ? '<span class="ss-flag-dot-yellow" title="옐로카드"></span>' : ''}${hasUnchecked ? '<span class="ss-flag-dot-uncheck" title="아빠 미체크"></span>' : ''}</div>`
+          : '';
+
+        cells.push(`
+          <button type="button" data-cal-date="${key}" class="${cls}" aria-label="${month + 1}월 ${day}일 ${list.length}회 공부">
+            <div class="ss-cal-cell-top">
+              <span class="ss-cal-daynum">${day}</span>
+              ${list.length >= 2 ? `<span class="ss-cal-multi-badge">×${list.length}</span>` : ''}
+            </div>
+            ${dotsHtml}
+            ${flagsHtml}
+          </button>
+        `);
+      }
+
+      gridEl.innerHTML = cells.join('');
+      gridEl.querySelectorAll('[data-cal-date]').forEach((btn) => {
+        btn.onclick = () => {
+          appState.selectedDateKey = btn.dataset.calDate;
+          renderCalendar();
+          renderDayDetail(appState.selectedDateKey);
+          renderKpiAndTrends();
+        };
+      });
+    }
+
+    function renderDayDetail(dateKey) {
+      const titleEl = document.getElementById('cal-day-title');
+      const subEl = document.getElementById('cal-day-subtitle');
+      const badgeEl = document.getElementById('cal-day-count-badge');
+      const listEl = document.getElementById('cal-day-timeline');
+      if (!titleEl || !subEl || !badgeEl || !listEl) return;
+
+      const daySessions = appState.sessions
+        .filter((s) => dateKeyFromTs(s.timestamp) === dateKey)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      titleEl.textContent = formatDateKeyLabel(dateKey);
+      badgeEl.textContent = `${daySessions.length}회차`;
+
+      if (daySessions.length === 0) {
+        subEl.textContent = '이 날은 기록된 공부가 없어요';
+        listEl.innerHTML = `
+          <div class="p-6 text-center rounded-[16px] bg-toss-bg/60">
+            <div class="text-2xl mb-1.5">🌤️</div>
+            <div class="text-[13px] font-semibold text-toss-muted">기록이 없는 날이에요.<br/>다른 날짜를 눌러 확인해 보세요.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const totalPass = daySessions.reduce((sum, s) => sum + (s.passCount || 0), 0);
+      const totalYellow = daySessions.reduce((sum, s) => sum + (s.yellowCards || 0), 0);
+      subEl.textContent = `하루 총 PASS ${totalPass}회${totalYellow > 0 ? ` · 🟨 ${totalYellow}장` : ''} · 시간순 정리`;
+
+      listEl.innerHTML = daySessions.map((s, idx) => {
+        const round = idx + 1;
+        const needsHeal = (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0;
+        const healed = s.recoveries && s.recoveries.length >= 2;
+        const endBadge = s.endedBy === 'yellow_stop'
+          ? '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#FFF3C4] text-[#8A6100]">🟨🟨 옐로 스탑</span>'
+          : s.endedBy === 'stop'
+          ? '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-toss-redLight text-toss-red">🛑 STOP</span>'
+          : '<span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-toss-greenLight text-[#008A4F]">✅ 마무리</span>';
+
+        const statusBadge = !s.dadChecked
+          ? '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-toss-redLight text-toss-red">미체크</span>'
+          : needsHeal
+          ? healed
+            ? '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-toss-greenLight text-[#008A4F]">회복 완료 ✨</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-toss-redLight text-toss-red">회복 필요</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-white text-toss-muted">평온함</span>';
+
+        const blocksHtml = renderBlocksMiniHtml(s.blocks);
+        const bossCount = Array.isArray(s.caughtBossIds) ? s.caughtBossIds.length : 0;
+
+        return `
+          <div class="ss-session-item ${needsHeal && !healed ? 'needs-heal' : ''}">
+            <div class="ss-session-item-top">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="shrink-0">${moodThumbHtml(s, 'w-9 h-9')}</span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="ss-round-badge">${round}회차</span>
+                    <span class="text-[13px] font-bold text-toss-text tabular-nums">${formatTimeOnly(s.timestamp)}</span>
+                    ${endBadge}
+                  </div>
+                  <div class="text-[12px] font-semibold text-toss-sub mt-0.5">
+                    아이 기분: <b>${escapeHtml(moodLabelForSession(s))}</b>
+                  </div>
+                </div>
+              </div>
+              <div class="shrink-0">${statusBadge}</div>
+            </div>
+
+            <div class="ss-session-chips">
+              ${s.note ? `<span class="ss-mini-chip is-note">📝 ${escapeHtml(s.note)}</span>` : ''}
+              <span class="ss-mini-chip">PASS ${s.passCount || 0}회</span>
+              ${(s.yellowCards || 0) > 0 ? `<span class="ss-mini-chip is-yellow">🟨 옐로카드 ${s.yellowCards}/2</span>` : ''}
+              ${blocksHtml}
+              ${bossCount > 0 ? `<span class="ss-mini-chip">👾 포획 ${bossCount}</span>` : ''}
+            </div>
+
+            <div class="ss-session-actions">
+              <button type="button" data-open-mirror="${s.id}" class="ss-open-mirror-btn btn-press">
+                🪞 언행 거울에서 ${s.dadChecked ? '다시 보기' : '자가체크 하기'}
+              </button>
+              <button type="button" data-del-session="${s.id}" class="ss-del-session-btn btn-press" aria-label="기록 삭제">
+                삭제
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-open-mirror]').forEach((btn) => {
+        btn.onclick = () => {
+          appState.selectedSessionId = btn.dataset.openMirror;
+          switchDadTab('mirror');
+        };
+      });
+      listEl.querySelectorAll('[data-del-session]').forEach((btn) => {
+        btn.onclick = () => deleteSessionById(btn.dataset.delSession);
+      });
+    }
+
+    function renderKpiAndTrends() {
+      document.querySelectorAll('.kpi-period-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.period === appState.kpiPeriod);
+      });
+
+      const titleEl = document.getElementById('kpi-period-title');
+      let sessions = [];
+      let bosses = [];
+
+      if (appState.kpiPeriod === 'month') {
+        const y = appState.calendarYear;
+        const m = appState.calendarMonth;
+        const prefix = `${y}-${String(m + 1).padStart(2, '0')}-`;
+        if (titleEl) titleEl.textContent = `${m + 1}월 핵심 지표`;
+        sessions = appState.sessions.filter((s) => dateKeyFromTs(s.timestamp).startsWith(prefix));
+        bosses = appState.bosses.filter((b) => dateKeyFromTs(b.timestamp).startsWith(prefix));
+      } else {
+        const cutoff = Date.now() - 7 * 86400 * 1000;
+        if (titleEl) titleEl.textContent = '최근 7일 핵심 지표';
+        sessions = appState.sessions.filter((s) => s.timestamp >= cutoff);
+        bosses = appState.bosses.filter((b) => b.timestamp >= cutoff);
+      }
+
+      // KPI 1: 비난 전 멈춤/PASS (버그 수정: 자가체크 완료 + 경고 0 + 옐로카드 0 조건)
+      const calmStops = sessions.filter((s) => {
+        const usedControl = s.endedBy === 'stop' || (s.passCount || 0) > 0;
+        const checkedClean = Boolean(s.dadChecked) && (!s.warnings || s.warnings.length === 0) && (s.yellowCards || 0) === 0;
+        return usedControl && checkedClean;
+      }).length;
+      const uncheckedInPeriod = sessions.filter((s) => !s.dadChecked).length;
+      document.getElementById('kpi-calm-stops').textContent = `${calmStops}회`;
+      const calmNote = document.getElementById('kpi-calm-note');
+      if (calmNote) {
+        calmNote.textContent = uncheckedInPeriod > 0 ? `미체크 ${uncheckedInPeriod}건 제외` : '자가체크 완료 기준';
+      }
+
+      // KPI 2: 옐로카드
+      const yellowTotal = sessions.reduce((sum, s) => sum + (s.yellowCards || 0), 0);
+      const yellowStops = sessions.filter((s) => s.endedBy === 'yellow_stop').length;
+      document.getElementById('kpi-yellow-cards').textContent = `${yellowTotal}장`;
+      document.getElementById('kpi-yellow-stops').textContent = `스탑 ${yellowStops}회`;
+
+      // KPI 3: 관계 회복 완료율
+      const needRecovery = sessions.filter((s) => (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0);
+      const completedRecovery = needRecovery.filter((s) => s.recoveries && s.recoveries.length >= 2);
+      document.getElementById('kpi-recovery-rate').textContent =
+        needRecovery.length > 0 ? `${Math.round((completedRecovery.length / needRecovery.length) * 100)}%` : '100%';
+      const recSub = document.getElementById('kpi-recovery-sub');
+      if (recSub) {
+        recSub.textContent = needRecovery.length > 0 ? `완료 ${completedRecovery.length}/${needRecovery.length}건` : '회복 필요 0건';
+      }
+
+      // KPI 4: 소재 / 통과 완료 + 총 회차
+      const defeatedCount = bosses.filter((b) => b.status === 'defeated').length;
+      document.getElementById('kpi-boss-clear').textContent = `${bosses.length}/${defeatedCount}`;
+      const totSub = document.getElementById('kpi-session-total');
+      if (totSub) totSub.textContent = `총 ${sessions.length}회차 공부`;
+
+      // 7-Day Multi-Session Mood Timeline
+      const stripEl = document.getElementById('report-mood-strip');
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const cutoff7 = Date.now() - 7 * 86400 * 1000;
+      const sessions7 = appState.sessions.filter((s) => s.timestamp >= cutoff7);
+      const byDate = getSessionsByDateMap();
+      const days = [];
+
+      for (let i = 6; i >= 0; i -= 1) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - i);
+        const key = dateKeyFromDate(d);
+        const daySessions = byDate.get(key) || [];
+        days.push({
+          key,
+          label: i === 0 ? '오늘' : dayNames[d.getDay()],
+          sessions: daySessions
+        });
+      }
+
+      stripEl.innerHTML = days.map((d) => {
+        const isSel = d.key === appState.selectedDateKey;
+        const inner = d.sessions.length === 0
+          ? '<span class="text-toss-muted text-base">·</span>'
+          : d.sessions.length === 1
+          ? `<span class="text-lg leading-none">${(MOOD_META[toneForSession(d.sessions[0])] || MOOD_META.neutral).emoji}</span>`
+          : d.sessions.slice(0, 3).map((s) => `<span class="ss-mood-dot is-${toneForSession(s)}" title="${escapeHtml(moodLabelForSession(s))}"></span>`).join('')
+            + (d.sessions.length > 3 ? `<span class="ss-cal-more">+${d.sessions.length - 3}</span>` : '');
+        return `
+          <button type="button" data-trend-date="${d.key}" class="ss-trend-day-btn btn-press ${isSel ? 'is-selected' : ''}">
+            <div class="ss-trend-emojis">${inner}</div>
+            <div class="ss-trend-count">${d.sessions.length > 0 ? `${d.sessions.length}회` : ''}</div>
+            <span class="text-[11px] font-semibold text-toss-muted">${d.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      stripEl.querySelectorAll('[data-trend-date]').forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.dataset.trendDate;
+          const dt = parseDateKey(k);
+          appState.selectedDateKey = k;
+          appState.calendarYear = dt.getFullYear();
+          appState.calendarMonth = dt.getMonth();
+          renderCalendar();
+          renderDayDetail(k);
+          renderKpiAndTrends();
+        };
+      });
+
+      // Mood Distribution Bar (기간 기준)
+      const barEl = document.getElementById('report-mood-bar');
+      const legendEl = document.getElementById('report-mood-legend');
+      const moodSource = appState.kpiPeriod === 'month' ? sessions : sessions7;
+      if (moodSource.length === 0) {
+        barEl.innerHTML = '';
+        legendEl.innerHTML = '<span class="text-toss-muted">기록이 아직 없어요</span>';
+      } else {
+        const counts = { happy: 0, neutral: 0, sad: 0 };
+        moodSource.forEach((s) => {
+          const t = toneForSession(s);
+          if (counts[t] !== undefined) counts[t] += 1;
+        });
+        const total = moodSource.length;
+        const pHappy = Math.round((counts.happy / total) * 100);
+        const pNeutral = Math.round((counts.neutral / total) * 100);
+        const pSad = Math.max(0, 100 - pHappy - pNeutral);
+
+        barEl.innerHTML = `
+          <div style="width:${pHappy}%; background:#00C471;" class="h-full"></div>
+          <div style="width:${pNeutral}%; background:#B0B8C1;" class="h-full"></div>
+          <div style="width:${pSad}%; background:#F04452;" class="h-full"></div>
+        `;
+        legendEl.innerHTML = `
+          <span>😊 좋았어 ${pHappy}% (${counts.happy})</span>
+          <span>😐 보통 ${pNeutral}% (${counts.neutral})</span>
+          <span>😢 힘들었어 ${pSad}% (${counts.sad})</span>
+        `;
+      }
+
+      // Top Friction Tags
+      const tagsChartEl = document.getElementById('report-tags-chart');
+      const tagMap = {};
+      appState.bosses.forEach((b) => {
+        (b.tags || ['기타']).forEach((t) => {
+          tagMap[t] = (tagMap[t] || 0) + 1;
+        });
+      });
+      const sortedTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
+
+      if (sortedTags.length === 0) {
+        tagsChartEl.innerHTML = '<div class="text-[13px] text-toss-muted">수집된 게임 소재가 쌓이면 막힘 유형이 표시돼요.</div>';
+      } else {
+        const maxVal = sortedTags[0][1];
+        tagsChartEl.innerHTML = sortedTags.map(([tag, count]) => {
+          const pct = Math.round((count / maxVal) * 100);
+          return `
+            <div>
+              <div class="flex items-center justify-between text-[13px] font-semibold mb-1">
+                <span class="text-toss-text">${escapeHtml(tag)}</span>
+                <span class="text-toss-blue">${count}회</span>
+              </div>
+              <div class="w-full h-2.5 bg-toss-bg rounded-full overflow-hidden">
+                <div style="width:${pct}%" class="h-full bg-toss-blue rounded-full transition-all duration-500"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /* ── TAB 1: 언행 거울 ─────────────────────────────────────── */
     function renderMirrorTab() {
       const emptyEl = document.getElementById('mirror-empty');
       const contentEl = document.getElementById('mirror-content');
@@ -2630,6 +3777,10 @@
     }
 
     function renderMirrorContent(session) {
+      const rInfo = getSessionRoundInfo(session);
+      const roundEl = document.getElementById('mirror-session-round');
+      if (roundEl) roundEl.textContent = rInfo.total >= 2 ? `${rInfo.round}/${rInfo.total}회차` : `${rInfo.round}회차`;
+
       document.getElementById('mirror-session-date').textContent = formatDateTime(session.timestamp);
       const badge = document.getElementById('mirror-session-badge');
       if (session.endedBy === 'yellow_stop') {
@@ -2643,11 +3794,78 @@
         badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-toss-greenLight text-[#008A4F]';
       }
       document.getElementById('mirror-session-meta').textContent = `PASS ${session.passCount || 0}회${yellowSummary(session)}`;
+
+      // 저장된 블록 표시
+      const blocksEl = document.getElementById('mirror-session-blocks');
+      if (blocksEl) {
+        if (Array.isArray(session.blocks) && session.blocks.length > 0) {
+          blocksEl.innerHTML = renderBlocksMiniHtml(session.blocks);
+          blocksEl.classList.remove('hidden');
+        } else {
+          blocksEl.innerHTML = '';
+          blocksEl.classList.add('hidden');
+        }
+      }
+
       document.getElementById('mirror-child-emoji').innerHTML = moodThumbHtml(session, 'w-11 h-11');
       const moodLabelEl = document.getElementById('mirror-child-label');
       const moodLabelText = moodLabelForSession(session);
       moodLabelEl.textContent = moodLabelText;
       moodLabelEl.classList.toggle('hidden', !moodLabelText);
+
+      // 회차 메모 입력 & 빠른 칩
+      const noteInput = document.getElementById('input-session-note');
+      const chipsWrap = document.getElementById('mirror-note-chips');
+      const delBtn = document.getElementById('btn-delete-current-session');
+      if (noteInput) {
+        noteInput.value = session.note || '';
+        noteInput.onchange = async () => {
+          await updateSessionNote(session.id, noteInput.value);
+          renderMirrorTab();
+          showToast('회차 메모가 저장되었어요');
+        };
+      }
+      if (chipsWrap) {
+        chipsWrap.innerHTML = QUICK_NOTE_CHIPS.map((c) => {
+          const active = (session.note || '') === c;
+          return `<button type="button" data-note-chip="${escapeHtml(c)}" class="ss-note-chip btn-press ${active ? 'is-active' : ''}">${escapeHtml(c)}</button>`;
+        }).join('');
+        chipsWrap.querySelectorAll('[data-note-chip]').forEach((btn) => {
+          btn.onclick = async () => {
+            const val = btn.dataset.noteChip;
+            const nextVal = (session.note || '') === val ? '' : val;
+            await updateSessionNote(session.id, nextVal);
+            renderMirrorTab();
+          };
+        });
+      }
+      if (delBtn) {
+        delBtn.onclick = () => deleteSessionById(session.id);
+      }
+
+      // 이 회차에 포획한 보스
+      const caughtWrap = document.getElementById('mirror-caught-bosses-wrap');
+      const caughtList = document.getElementById('mirror-caught-bosses');
+      if (caughtWrap && caughtList) {
+        const ids = Array.isArray(session.caughtBossIds) ? session.caughtBossIds : [];
+        const matched = ids.map((id) => appState.bosses.find((b) => b.id === id)).filter(Boolean);
+        if (matched.length > 0) {
+          caughtWrap.classList.remove('hidden');
+          caughtList.innerHTML = matched.map((b, i) => `
+            <button type="button" data-mirror-boss="${b.id}" class="ss-boss-chip btn-press ${b.photoDataUrl ? 'has-photo' : ''}">
+              <span>👾</span>
+              <span>${escapeHtml((b.memo || `보스 ${i + 1}`).slice(0, 16))}</span>
+              <span>${b.photoDataUrl ? '✓' : '📷'}</span>
+            </button>
+          `).join('');
+          caughtList.querySelectorAll('[data-mirror-boss]').forEach((btn) => {
+            btn.onclick = () => openCaptureModal('EDIT', btn.dataset.mirrorBoss);
+          });
+        } else {
+          caughtWrap.classList.add('hidden');
+          caughtList.innerHTML = '';
+        }
+      }
 
       const warnings = session.warnings || [];
       const positives = session.positives || [];
@@ -2712,39 +3930,90 @@
       // Update SVG Heart
       updateHeartVisualizer(session);
 
-      // Past Sessions List
+      // 날짜별 그룹핑된 지난 학습 기록 + 미체크 필터 + 더보기
+      document.querySelectorAll('.mirror-filter-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.mfilter === appState.mirrorFilter);
+      });
+
+      const filteredSessions = appState.mirrorFilter === 'unchecked'
+        ? appState.sessions.filter((s) => !s.dadChecked)
+        : appState.sessions;
+
       const pastWrap = document.getElementById('past-sessions-list');
-      pastWrap.innerHTML = appState.sessions.slice(0, 10).map((s) => {
-        const isSelected = s.id === session.id;
-        const needsHeal = (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0;
-        const healed = s.recoveries && s.recoveries.length >= 2;
-        const endLabel = s.endedBy === 'yellow_stop' ? '옐로카드 스탑' : s.endedBy === 'stop' ? 'STOP 종료' : '마무리';
-        return `
-          <button type="button" data-sid="${s.id}" class="past-session-btn btn-press w-full flex items-center justify-between gap-2 p-3 rounded-[14px] border text-left ${
-            isSelected ? 'bg-toss-blueLight/40 border-toss-blue' : 'bg-toss-bg/50 border-transparent'
-          }">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="shrink-0">${moodThumbHtml(s, 'w-8 h-8')}</span>
-              <div class="min-w-0">
-                <div class="text-[13px] font-bold text-toss-text flex items-center gap-1.5">
-                  <span>${formatDateTime(s.timestamp)}</span>
-                  ${!s.dadChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-toss-red shrink-0"></span>' : ''}
-                </div>
-                <div class="text-[11px] text-toss-muted truncate">
-                  ${endLabel} · PASS ${s.passCount || 0}회${yellowSummary(s)}
+      const moreBtn = document.getElementById('btn-mirror-load-more');
+
+      if (filteredSessions.length === 0) {
+        pastWrap.innerHTML = '<div class="p-4 text-center text-[13px] text-toss-muted">미체크 기록이 없어요 ✨</div>';
+        if (moreBtn) moreBtn.classList.add('hidden');
+        return;
+      }
+
+      const visible = filteredSessions.slice(0, appState.mirrorShowCount);
+      if (moreBtn) {
+        const remain = filteredSessions.length - visible.length;
+        moreBtn.classList.toggle('hidden', remain <= 0);
+        if (remain > 0) moreBtn.textContent = `이전 기록 더 보기 (${remain}건 남음)`;
+      }
+
+      const byDateAll = getSessionsByDateMap();
+      const groupedKeys = [];
+      const groupedMap = new Map();
+      for (const s of visible) {
+        const k = dateKeyFromTs(s.timestamp);
+        if (!groupedMap.has(k)) {
+          groupedKeys.push(k);
+          groupedMap.set(k, []);
+        }
+        groupedMap.get(k).push(s);
+      }
+
+      pastWrap.innerHTML = groupedKeys.map((k) => {
+        const totalOnDay = (byDateAll.get(k) || []).length;
+        const itemsHtml = groupedMap.get(k).map((s) => {
+          const isSelected = s.id === session.id;
+          const info = getSessionRoundInfo(s);
+          const needsHeal = (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0;
+          const healed = s.recoveries && s.recoveries.length >= 2;
+          const endLabel = s.endedBy === 'yellow_stop' ? '옐로 스탑' : s.endedBy === 'stop' ? 'STOP' : '마무리';
+          return `
+            <button type="button" data-sid="${s.id}" class="past-session-btn btn-press w-full flex items-center justify-between gap-2 p-3 rounded-[14px] border text-left ${
+              isSelected ? 'bg-toss-blueLight/40 border-toss-blue' : 'bg-toss-bg/50 border-transparent'
+            }">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="shrink-0">${moodThumbHtml(s, 'w-8 h-8')}</span>
+                <div class="min-w-0">
+                  <div class="text-[13px] font-bold text-toss-text flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-white text-[10.5px] font-extrabold text-toss-text border border-toss-border">${info.round}회차</span>
+                    <span class="tabular-nums">${formatTimeOnly(s.timestamp)}</span>
+                    ${s.note ? `<span class="text-[11.5px] font-semibold text-toss-blue truncate">${escapeHtml(s.note)}</span>` : ''}
+                    ${!s.dadChecked ? '<span class="w-1.5 h-1.5 rounded-full bg-toss-red shrink-0"></span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-toss-muted truncate mt-0.5">
+                    ${endLabel} · PASS ${s.passCount || 0}회${yellowSummary(s)}
+                  </div>
                 </div>
               </div>
+              <div class="shrink-0">
+                ${
+                  needsHeal
+                    ? healed
+                      ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-greenLight text-[#008A4F]">회복 완료</span>'
+                      : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-redLight text-toss-red">회복 필요</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-toss-muted">평온함</span>'
+                }
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex flex-col gap-1.5">
+            <div class="ss-date-group-head">
+              <span>${formatDateKeyLabel(k)}</span>
+              <span>총 ${totalOnDay}회</span>
             </div>
-            <div>
-              ${
-                needsHeal
-                  ? healed
-                    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-greenLight text-[#008A4F]">회복 완료 ✨</span>'
-                    : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-redLight text-toss-red">회복 필요</span>'
-                  : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-toss-muted">평온함</span>'
-              }
-            </div>
-          </button>
+            ${itemsHtml}
+          </div>
         `;
       }).join('');
 
@@ -2763,7 +4032,7 @@
       const isSad = session.childMood === 'sad';
       const yellowCount = session.yellowCards || 0;
 
-      // 아이가 누린 옐로카드도 아빠 목소리 신호이므로 마음 멍에 함께 계산합니다.
+      // 아이가 누른 옐로카드도 아빠 목소리 신호이므로 마음 멍에 함께 계산합니다.
       const rawSeverity = Math.min(3.5, warnCount + (isSad ? 1.5 : 0) + yellowCount * 0.9);
       const healingPower = recCount * 1.2;
       const remainingBruise = Math.max(0, rawSeverity - healingPower);
@@ -2984,7 +4253,7 @@
     }
 
     /* =========================================================================
-       10. DAD DASHBOARD — TAB 3: 리포트 & 설정
+       10. DAD DASHBOARD — TAB 3: 설정 & 동기화
     ========================================================================= */
     function renderAdminSettingsUI() {
       const enabled = appState.settings.timerEnabled;
@@ -3036,120 +4305,16 @@
       });
     }
 
-    function renderReportTab() {
+    function renderSettingsTab() {
       renderAdminSettingsUI();
       renderStickerSection();
+      renderSyncSection();
+    }
 
-      const cutoff = Date.now() - 7 * 86400 * 1000;
-      const sessions = appState.sessions.filter((s) => s.timestamp >= cutoff);
-      const bosses = appState.bosses.filter((b) => b.timestamp >= cutoff);
-
-      // KPI 1: 비난 전 멈춤/PASS
-      const calmStops = sessions.filter((s) => {
-        const usedControl = s.endedBy === 'stop' || (s.passCount || 0) > 0;
-        const noHarshWords = !s.warnings || s.warnings.length === 0;
-        return usedControl && noHarshWords;
-      }).length;
-      document.getElementById('kpi-calm-stops').textContent = `${calmStops}회`;
-
-      // KPI: 옐로카드 (아이 목소리 신호)
-      const yellowTotal = sessions.reduce((sum, s) => sum + (s.yellowCards || 0), 0);
-      const yellowStops = sessions.filter((s) => s.endedBy === 'yellow_stop').length;
-      document.getElementById('kpi-yellow-cards').textContent = `${yellowTotal}장`;
-      document.getElementById('kpi-yellow-stops').textContent = `스탑 ${yellowStops}회`;
-
-      // KPI 2: 관계 회복 완료율
-      const needRecovery = sessions.filter((s) => (s.warnings && s.warnings.length > 0) || s.childMood === 'sad' || (s.yellowCards || 0) > 0);
-      const completedRecovery = needRecovery.filter((s) => s.recoveries && s.recoveries.length >= 2);
-      document.getElementById('kpi-recovery-rate').textContent =
-        needRecovery.length > 0 ? `${Math.round((completedRecovery.length / needRecovery.length) * 100)}%` : '100%';
-
-      // KPI 3: 소재 / 통과 완료
-      const defeatedCount = bosses.filter((b) => b.status === 'defeated').length;
-      document.getElementById('kpi-boss-clear').textContent = `${bosses.length}/${defeatedCount}`;
-
-      // 7-Day Mood Timeline
-      const stripEl = document.getElementById('report-mood-strip');
-      const days = [];
-      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setHours(0, 0, 0, 0);
-        d.setDate(d.getDate() - i);
-        const start = d.getTime();
-        const end = start + 86400 * 1000;
-        const daySessions = sessions.filter((s) => s.timestamp >= start && s.timestamp < end);
-        const latestMood = daySessions.length > 0 ? daySessions[0].childMood : null;
-        days.push({
-          label: i === 0 ? '오늘' : dayNames[d.getDay()],
-          emoji: latestMood ? (MOOD_META[latestMood] || MOOD_META.neutral).emoji : '·'
-        });
-      }
-
-      stripEl.innerHTML = days.map((d) => `
-        <div class="flex flex-col items-center bg-toss-bg/70 py-2 rounded-[12px]">
-          <span class="text-xl leading-none h-6 flex items-center justify-center ${d.emoji === '·' ? 'text-toss-muted' : ''}">${d.emoji}</span>
-          <span class="text-[11px] font-semibold text-toss-muted mt-1.5">${d.label}</span>
-        </div>
-      `).join('');
-
-      // Mood Distribution Bar
-      const barEl = document.getElementById('report-mood-bar');
-      const legendEl = document.getElementById('report-mood-legend');
-      if (sessions.length === 0) {
-        barEl.innerHTML = '';
-        legendEl.innerHTML = '<span class="text-toss-muted">최근 7일 기록이 아직 없어요</span>';
-      } else {
-        const counts = { happy: 0, neutral: 0, sad: 0 };
-        sessions.forEach((s) => {
-          if (counts[s.childMood] !== undefined) counts[s.childMood] += 1;
-        });
-        const total = sessions.length;
-        const pHappy = Math.round((counts.happy / total) * 100);
-        const pNeutral = Math.round((counts.neutral / total) * 100);
-        const pSad = Math.max(0, 100 - pHappy - pNeutral);
-
-        barEl.innerHTML = `
-          <div style="width:${pHappy}%; background:#00C471;" class="h-full"></div>
-          <div style="width:${pNeutral}%; background:#B0B8C1;" class="h-full"></div>
-          <div style="width:${pSad}%; background:#F04452;" class="h-full"></div>
-        `;
-        legendEl.innerHTML = `
-          <span>😊 좋았어 ${pHappy}%</span>
-          <span>😐 보통 ${pNeutral}%</span>
-          <span>😢 힘들었어 ${pSad}%</span>
-        `;
-      }
-
-      // Top Friction Tags
-      const tagsChartEl = document.getElementById('report-tags-chart');
-      const tagMap = {};
-      appState.bosses.forEach((b) => {
-        (b.tags || ['기타']).forEach((t) => {
-          tagMap[t] = (tagMap[t] || 0) + 1;
-        });
-      });
-      const sortedTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
-
-      if (sortedTags.length === 0) {
-        tagsChartEl.innerHTML = '<div class="text-[13px] text-toss-muted">수집된 게임 소재가 쌓이면 막힘 유형이 표시돼요.</div>';
-      } else {
-        const maxVal = sortedTags[0][1];
-        tagsChartEl.innerHTML = sortedTags.map(([tag, count]) => {
-          const pct = Math.round((count / maxVal) * 100);
-          return `
-            <div>
-              <div class="flex items-center justify-between text-[13px] font-semibold mb-1">
-                <span class="text-toss-text">${escapeHtml(tag)}</span>
-                <span class="text-toss-blue">${count}회</span>
-              </div>
-              <div class="w-full h-2.5 bg-toss-bg rounded-full overflow-hidden">
-                <div style="width:${pct}%" class="h-full bg-toss-blue rounded-full transition-all duration-500"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+    // 기존 호출처 호환용 래퍼
+    function renderReportTab() {
+      renderOverviewTab();
+      renderSettingsTab();
     }
 
     /* =========================================================================
@@ -3159,7 +4324,7 @@
       try {
         const rows = await DB.getAll('customMoodStickers');
         appState.moodStickers = rows
-          .filter((r) => r && typeof r.index === 'number' && r.dataUrl)
+          .filter((r) => r && !r.deleted && typeof r.index === 'number' && r.dataUrl)
           .sort((a, b) => a.index - b.index);
       } catch (err) {
         console.error('Sticker load error:', err);
@@ -3233,12 +4398,23 @@
     }
 
     async function clearMoodStickers() {
-      await DB.clear('customMoodStickers');
+      const now = Date.now();
+      for (let i = 0; i < 9; i += 1) {
+        await DB.put('customMoodStickers', {
+          id: `st${i + 1}`,
+          index: i,
+          label: '',
+          dataUrl: '',
+          deleted: true,
+          updatedAt: now
+        });
+      }
       await loadMoodStickers();
       renderStickerSection();
       renderMoodOptions();
+      queueSync();
       showToast(SYNC.url
-        ? '스티커를 지웠어요 · 다음 동기화 때 시트에 있는 스티커가 다시 채워집니다'
+        ? '스티커를 지웠어요 · 시트와 다른 기기에서도 함께 지워집니다'
         : '스티커를 지웠어요 · 기본 이모지로 돌아갑니다');
     }
 
@@ -3289,7 +4465,8 @@
         includesStickers: includeStickers && appState.moodStickers.length === 9,
         settings: appState.settings,
         sessions: appState.sessions,
-        bosses: appState.bosses
+        bosses: appState.bosses,
+        games: appState.games
       };
       if (data.includesStickers) {
         data.moodStickers = appState.moodStickers;
@@ -3315,6 +4492,13 @@
         }
         for (const s of parsed.sessions) await DB.put('sessions', s);
         for (const b of parsed.bosses) await DB.put('bosses', b);
+        if (Array.isArray(parsed.games)) {
+          for (const g of parsed.games) {
+            if (g && g.id) await DB.put('games', g);
+          }
+          await loadGames();
+          renderGames();
+        }
         if (parsed.settings) {
           appState.settings = { ...appState.settings, ...parsed.settings, id: 'app_settings' };
           await saveSettings();
@@ -3340,48 +4524,94 @@
 
     async function seedSampleData() {
       const now = Date.now();
-      const day = 86400 * 1000;
+      const mkTime = (daysAgo, hour, minute) => {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        d.setHours(hour, minute, 0, 0);
+        return d.getTime();
+      };
       const sampleSessions = [
         {
-          id: 'sample_s1', timestamp: now - day * 3, endedBy: 'stop', passCount: 2, yellowCards: 1,
+          id: 'sample_s1', timestamp: mkTime(3, 16, 10), endedBy: 'stop', passCount: 2, yellowCards: 1,
+          blocks: ['star', 'boss', 'boss', 'empty'], caughtBossIds: ['sample_b1'], note: '받아쓰기',
           childMood: 'sad', moodLabel: '힘들었어', dadChecked: true,
-          positives: ['stopped_early'], warnings: ['yelled'], recoveries: ['apologize', 'hug', 'encourage']
+          positives: ['stopped_early'], warnings: ['yelled'], recoveries: ['apologize', 'hug', 'encourage'],
+          updatedAt: now
         },
         {
-          id: 'sample_s2', timestamp: now - day * 2, endedBy: 'complete', passCount: 1, yellowCards: 0,
+          id: 'sample_s2', timestamp: mkTime(2, 10, 20), endedBy: 'complete', passCount: 1, yellowCards: 0,
+          blocks: ['star', 'star', 'boss', 'star'], caughtBossIds: ['sample_b2'], note: '수학 연산',
           childMood: 'neutral', moodLabel: '그냥 그랬어', dadChecked: true,
-          positives: ['waited', 'praised'], warnings: [], recoveries: ['hug']
+          positives: ['waited', 'praised'], warnings: [], recoveries: ['hug'],
+          updatedAt: now
         },
         {
-          id: 'sample_s3', timestamp: now - day * 1, endedBy: 'yellow_stop', passCount: 2, yellowCards: 2,
+          id: 'sample_s3', timestamp: mkTime(2, 19, 15), endedBy: 'complete', passCount: 0, yellowCards: 0,
+          blocks: ['star', 'star', 'star', 'star'], caughtBossIds: [], note: '영어',
+          childMood: 'happy', moodLabel: '신나요!', dadChecked: true,
+          positives: ['praised'], warnings: [], recoveries: [],
+          updatedAt: now
+        },
+        {
+          id: 'sample_s4', timestamp: mkTime(1, 15, 30), endedBy: 'yellow_stop', passCount: 2, yellowCards: 2,
+          blocks: ['star', 'boss', 'boss', 'empty'], caughtBossIds: ['sample_b3'], note: '수학 문장제',
+          childMood: 'sad', moodLabel: '힘들었어', dadChecked: true,
+          positives: ['stopped_early'], warnings: ['yelled'], recoveries: ['hug'],
+          updatedAt: now
+        },
+        {
+          id: 'sample_s5', timestamp: mkTime(1, 20, 5), endedBy: 'complete', passCount: 0, yellowCards: 0,
+          blocks: ['star', 'star', 'star', 'star'], caughtBossIds: [], note: '독서',
           childMood: 'happy', moodLabel: '좋았어!', dadChecked: true,
-          positives: ['stopped_early', 'praised'], warnings: [], recoveries: ['hug', 'encourage']
+          positives: ['waited', 'praised'], warnings: [], recoveries: ['hug', 'encourage'],
+          updatedAt: now
+        },
+        {
+          id: 'sample_s6', timestamp: mkTime(0, 9, 40), endedBy: 'complete', passCount: 1, yellowCards: 0,
+          blocks: ['star', 'boss', 'star', 'star'], caughtBossIds: [], note: '수학 연산',
+          childMood: 'happy', moodLabel: '좋았어!', dadChecked: true,
+          positives: ['praised'], warnings: [], recoveries: [],
+          updatedAt: now
+        },
+        {
+          id: 'sample_s7', timestamp: mkTime(0, 14, 15), endedBy: 'complete', passCount: 0, yellowCards: 0,
+          blocks: ['star', 'star', 'star', 'empty'], caughtBossIds: [], note: '국어·읽기',
+          childMood: 'happy', moodLabel: '신나요!', dadChecked: false,
+          positives: [], warnings: [], recoveries: [],
+          updatedAt: now
         }
       ];
 
       const sampleBosses = [
         {
-          id: 'sample_b1', timestamp: now - day * 3, trigger: 'STOP',
-          tags: ['연산 실수'], memo: '받아쓰기에서 받침을 자주 빼먹음',
-          photoDataUrl: '', status: 'building', gameUrl: ''
+          id: 'sample_b1', timestamp: mkTime(3, 16, 5), trigger: 'STOP',
+          tags: ['쓰기·받아쓰기'], memo: '받아쓰기에서 받침을 자주 빼먹음',
+          photoDataUrl: '', status: 'building', gameUrl: '', updatedAt: now
         },
         {
-          id: 'sample_b2', timestamp: now - day * 2, trigger: 'PASS',
+          id: 'sample_b2', timestamp: mkTime(2, 10, 15), trigger: 'PASS',
           tags: ['받아올림·내림', '연산 실수'], memo: '세 자리 받아내림에서 자릿수를 헷갈려함',
-          photoDataUrl: '', status: 'defeated', gameUrl: ''
+          photoDataUrl: '', status: 'defeated', gameUrl: '', updatedAt: now
         },
         {
-          id: 'sample_b3', timestamp: now - day * 1, trigger: 'PASS',
+          id: 'sample_b3', timestamp: mkTime(1, 15, 25), trigger: 'PASS',
           tags: ['문장제 이해', '읽기·독해'], memo: '"몇 개 더 많을까?" 문장을 덧셈으로 풀려고 함',
-          photoDataUrl: '', status: 'collected', gameUrl: ''
+          photoDataUrl: '', status: 'collected', gameUrl: '', updatedAt: now
         }
       ];
 
       for (const s of sampleSessions) await DB.put('sessions', s);
       for (const b of sampleBosses) await DB.put('bosses', b);
       await refreshData();
-      renderReportTab();
-      showToast('✨ 샘플 데이터가 채워졌어요');
+      appState.selectedDateKey = todayDateKey();
+      const d = new Date();
+      appState.calendarYear = d.getFullYear();
+      appState.calendarMonth = d.getMonth();
+      renderOverviewTab();
+      renderMirrorTab();
+      renderLabTab();
+      queueSync();
+      showToast('✨ 다회차 포함 샘플 데이터가 채워졌어요! 현황 탭을 확인해 보세요');
     }
 
     /* =========================================================================
@@ -3683,7 +4913,17 @@
           if (L && (r.updatedAt || 0) >= (L.updatedAt || 0)) { await DB.delete('sessions', r.id); touched = true; }
           continue;
         }
-        if (!L || (r.updatedAt || 0) > (L.updatedAt || 0)) { await DB.put('sessions', r); touched = true; }
+        if (!L || (r.updatedAt || 0) > (L.updatedAt || 0)) {
+          // 시트(Code.gs)가 아직 새 열을 모르는 경우에도 이 기기의 값은 지우지 않습니다.
+          const next = { ...r };
+          if (L) {
+            if (next.note === undefined) next.note = L.note;
+            if (next.blocks === undefined) next.blocks = L.blocks;
+            if (next.caughtBossIds === undefined) next.caughtBossIds = L.caughtBossIds;
+          }
+          await DB.put('sessions', next);
+          touched = true;
+        }
       }
 
       const localBosses = await DB.getAll('bosses');
@@ -3766,8 +5006,10 @@
 
       if (touched) {
         await refreshData();
-        renderReportTab();
+        renderOverviewTab();
+        renderMirrorTab();
         renderLabTab();
+        renderSettingsTab();
       }
       return touched;
     }
@@ -4656,7 +5898,10 @@
         closeCaptureModal();
         if (appState.captureMode === 'PASS') {
           appState.sessionPassCount += 1;
+          markNextBlockAsBoss();
           updateSessionPill();
+          SFX.pass();
+          triggerBossCaptureFx(appState.sessionPassCount);
           showToast('가볍게 다음 문제로 넘어가요');
           if (appState.wasRunningBeforeCapture) startTimer();
         } else if (appState.captureMode === 'STOP') {
@@ -4665,7 +5910,9 @@
       };
       document.getElementById('btn-capture-close').onclick = () => {
         closeCaptureModal();
-        if (appState.captureMode === 'PASS' && appState.wasRunningBeforeCapture) startTimer();
+        if (appState.wasRunningBeforeCapture && document.documentElement.dataset.view === 'study') {
+          startTimer();
+        }
       };
 
       // Child Mood Selection (옵션은 renderMoodOptions가 그림/이모지로 그림)
@@ -4703,7 +5950,7 @@
       };
       document.getElementById('btn-reset-stickers').onclick = async () => {
         const ok = await showConfirmModal('기분 스티커를 지울까요?', syncEndpoint()
-        ? '이 기기의 스티커 그림 9장이 지워집니다. 시트에 있는 스티커는 그대로라 다음 동기화 때 다시 채워져요.'
+        ? '스티커 그림 9장이 삭제되고 연결된 시트·다른 기기에도 반영됩니다. 기본 이모지로 돌아가요.'
         : '이 기기에 저장된 스티커 그림 9장이 삭제되고 기본 이모지로 돌아갑니다.', '지우기');
         if (!ok) return;
         await clearMoodStickers();
@@ -4719,9 +5966,62 @@
       document.getElementById('btn-confirm-dad-gate').onclick = () => {
         document.getElementById('modal-dad-gate').classList.add('hidden');
         pauseTimer();
-        appState.selectedSessionId = null; // 들어올 때 최근 세션을 보여줍니다
+        appState.selectedSessionId = null;
+        if (!appState.selectedDateKey) {
+          appState.selectedDateKey = appState.sessions.length > 0
+            ? dateKeyFromTs(appState.sessions[0].timestamp)
+            : todayDateKey();
+        }
         switchView('dad');
-        switchDadTab(appState.activeDadTab);
+        switchDadTab(appState.activeDadTab || 'overview');
+      };
+
+      // 월간 캘린더 월 이동 / 오늘 / 기간 토글 / 언행거울 필터 & 더보기
+      document.getElementById('btn-cal-prev').onclick = () => {
+        if (appState.calendarMonth === 0) {
+          appState.calendarYear -= 1;
+          appState.calendarMonth = 11;
+        } else {
+          appState.calendarMonth -= 1;
+        }
+        renderCalendar();
+        if (appState.kpiPeriod === 'month') renderKpiAndTrends();
+      };
+      document.getElementById('btn-cal-next').onclick = () => {
+        if (appState.calendarMonth === 11) {
+          appState.calendarYear += 1;
+          appState.calendarMonth = 0;
+        } else {
+          appState.calendarMonth += 1;
+        }
+        renderCalendar();
+        if (appState.kpiPeriod === 'month') renderKpiAndTrends();
+      };
+      document.getElementById('btn-cal-today').onclick = () => {
+        const nowD = new Date();
+        appState.calendarYear = nowD.getFullYear();
+        appState.calendarMonth = nowD.getMonth();
+        appState.selectedDateKey = todayDateKey();
+        renderCalendar();
+        renderDayDetail(appState.selectedDateKey);
+        renderKpiAndTrends();
+      };
+      document.querySelectorAll('.kpi-period-btn').forEach((btn) => {
+        btn.onclick = () => {
+          appState.kpiPeriod = btn.dataset.period;
+          renderKpiAndTrends();
+        };
+      });
+      document.querySelectorAll('.mirror-filter-btn').forEach((btn) => {
+        btn.onclick = () => {
+          appState.mirrorFilter = btn.dataset.mfilter;
+          appState.mirrorShowCount = 20;
+          renderMirrorTab();
+        };
+      });
+      document.getElementById('btn-mirror-load-more').onclick = () => {
+        appState.mirrorShowCount += 20;
+        renderMirrorTab();
       };
 
       // Back to Study
@@ -4832,7 +6132,10 @@
         await DB.clear('bosses');
         appState.selectedSessionId = null;
         await refreshData();
-        renderReportTab();
+        renderOverviewTab();
+        renderMirrorTab();
+        renderLabTab();
+        renderSettingsTab();
         showToast('데이터가 초기화되었어요');
       };
 

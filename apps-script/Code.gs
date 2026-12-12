@@ -29,7 +29,8 @@
  *  · 시트의 행을 손으로 고쳐도 updatedAt 이 그대로라 앱 기록이 이깁니다. 값은 앱에서 바꾸세요.
  *
  * 자료가 저장되는 탭
- *  sessions : 학습 세션 (id, updatedAt, ...)
+ *  sessions : 학습 세션 (id, updatedAt, ... note, blocks, caughtBossIds 포함)
+ *             v1.1.0에서 note·blocks·caughtBossIds 열을 뒤에 추가했습니다(기존 시트는 setup()/첫 동기화 때 자동으로 열이 붙습니다).
  *  bosses   : 게임 연구소 보스 (사진은 photos 탭에 나눠 저장, photoChars = 사진 글자 수)
  *  photos   : PASS 문제 사진 조각 (bossId, chunk, data) — 셀 5만 자 제한을 피하려고 나눕니다
  *  stickers : 아이 기분 스티커 9칸 (index 0~8, dataUrl)
@@ -42,7 +43,7 @@
 /* ============================ 설정 ============================ */
 
 var SERVICE = 'study-studio';
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var PHOTO_CHUNK = 45000;   // 사진 한 조각 길이 (셀 5만 자 제한보다 여유)
 
 // 탭별 열 정의. jsonCols 는 배열을 JSON 글자로, boolCols 는 Y/빈칸으로 저장합니다.
@@ -52,9 +53,10 @@ var TABS = {
     key: 'id',
     cols: ['id', 'updatedAt', 'deleted', 'timestamp', 'endedBy', 'passCount', 'yellowCards',
            'yellowCardTimes', 'childMood', 'moodLabel', 'moodEmoji', 'stickerIndex',
-           'dadChecked', 'positives', 'warnings', 'recoveries'],
+           'dadChecked', 'positives', 'warnings', 'recoveries',
+           'note', 'blocks', 'caughtBossIds'],
     numCols: ['updatedAt', 'timestamp', 'passCount', 'yellowCards', 'stickerIndex'],
-    jsonCols: ['yellowCardTimes', 'positives', 'warnings', 'recoveries'],
+    jsonCols: ['yellowCardTimes', 'positives', 'warnings', 'recoveries', 'blocks', 'caughtBossIds'],
     boolCols: ['deleted', 'dadChecked']
   },
   bosses: {
@@ -367,6 +369,10 @@ function writePhotos(photos) {
 }
 
 function ensureHeader(sheet, tab) {
+  // 앱이 쓰는 열이 시트보다 많으면(새 열 추가) 열을 먼저 늘립니다.
+  if (sheet.getMaxColumns() < tab.cols.length) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), tab.cols.length - sheet.getMaxColumns());
+  }
   var want = sheet.getRange(1, 1, 1, tab.cols.length).getValues()[0];
   var ok = true;
   tab.cols.forEach(function (c, i) { if (String(want[i] || '') !== c) ok = false; });
