@@ -2173,8 +2173,22 @@
        MODAL 3: Photo Lightbox
   ========================================================== -->
   <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-4">
-    <button id="btn-lightbox-close" class="self-end mb-3 px-4 py-2 rounded-full bg-white/15 text-white text-[14px] font-bold">닫기 ✕</button>
-    <img id="lightbox-img" src="" alt="문제 원본" class="max-w-full max-h-[80vh] rounded-[16px] object-contain" />
+    <div class="w-full max-w-lg flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="btn-lightbox-copy" type="button" class="btn-press px-3.5 py-2 rounded-full bg-white/20 text-white text-[13px] font-bold hover:bg-white/30 flex items-center gap-1.5">
+          <span>📋</span><span>사진 복사</span>
+        </button>
+        <button id="btn-lightbox-download" type="button" class="btn-press px-3.5 py-2 rounded-full bg-white/20 text-white text-[13px] font-bold hover:bg-white/30 flex items-center gap-1.5">
+          <span>📥</span><span>저장</span>
+        </button>
+        <button id="btn-lightbox-share" type="button" class="hidden btn-press px-3.5 py-2 rounded-full bg-white/20 text-white text-[13px] font-bold hover:bg-white/30 flex items-center gap-1.5">
+          <span>↗️</span><span>공유</span>
+        </button>
+      </div>
+      <button id="btn-lightbox-close" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white text-[13px] font-bold hover:bg-white/25 shrink-0">닫기 ✕</button>
+    </div>
+    <img id="lightbox-img" src="" alt="문제 원본" class="max-w-full max-h-[75vh] rounded-[16px] object-contain shadow-2xl" />
+    <p id="lightbox-caption" class="text-white/85 text-[13px] font-medium mt-3 text-center max-w-lg truncate px-2"></p>
   </div>
 
   <!-- =========================================================
@@ -2615,6 +2629,121 @@
       } catch (err) {
         return false;
       }
+    }
+
+    function dataUrlToPngBlob(dataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error('이미지 변환 실패'));
+            }, 'image/png');
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = () => reject(new Error('이미지 로드 실패'));
+        img.src = dataUrl;
+      });
+    }
+
+    function makePhotoFilename(ts) {
+      const d = new Date(ts || Date.now());
+      const p = (n) => String(n).padStart(2, '0');
+      return `study-problem-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
+    }
+
+    async function copyImageToClipboard(dataUrl) {
+      if (!dataUrl) return { ok: false, reason: 'empty' };
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        return { ok: false, reason: 'unsupported' };
+      }
+      try {
+        const item = new ClipboardItem({ 'image/png': dataUrlToPngBlob(dataUrl) });
+        await navigator.clipboard.write([item]);
+        return { ok: true };
+      } catch (err) {
+        try {
+          const blob = await dataUrlToPngBlob(dataUrl);
+          const item = new ClipboardItem({ 'image/png': blob });
+          await navigator.clipboard.write([item]);
+          return { ok: true };
+        } catch (err2) {
+          console.warn('Image copy failed:', err2);
+          return { ok: false, reason: 'failed' };
+        }
+      }
+    }
+
+    async function downloadPhotoDataUrl(dataUrl, filename) {
+      if (!dataUrl) return false;
+      const name = filename || makePhotoFilename(Date.now());
+      try {
+        const blob = await dataUrlToPngBlob(dataUrl);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        return true;
+      } catch (err) {
+        try {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          return true;
+        } catch (err2) {
+          return false;
+        }
+      }
+    }
+
+    async function sharePhotoDataUrl(dataUrl, filename, caption) {
+      if (!dataUrl || !navigator.canShare || typeof File === 'undefined') return false;
+      try {
+        const blob = await dataUrlToPngBlob(dataUrl);
+        const file = new File([blob], filename || makePhotoFilename(Date.now()), { type: 'image/png' });
+        if (!navigator.canShare({ files: [file] })) return false;
+        await navigator.share({
+          files: [file],
+          title: '공부 스튜디오 채집 문제',
+          text: caption || ''
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    const lightboxState = { dataUrl: '', filename: '', caption: '' };
+
+    function openLightbox(dataUrl, caption, ts) {
+      if (!dataUrl) return;
+      lightboxState.dataUrl = dataUrl;
+      lightboxState.caption = caption || '';
+      lightboxState.filename = makePhotoFilename(ts);
+      document.getElementById('lightbox-img').src = dataUrl;
+      const capEl = document.getElementById('lightbox-caption');
+      if (capEl) capEl.textContent = lightboxState.caption;
+      const shareBtn = document.getElementById('btn-lightbox-share');
+      if (shareBtn) {
+        const canShareFiles = Boolean(navigator.share && navigator.canShare && typeof File !== 'undefined');
+        shareBtn.classList.toggle('hidden', !canShareFiles);
+      }
+      document.getElementById('modal-lightbox').classList.remove('hidden');
     }
 
     // Offscreen Canvas Image Compressor (max width 800px, JPEG 0.75)
@@ -4126,7 +4255,7 @@
         ).join('');
 
         const photoHtml = b.photoDataUrl
-          ? `<img src="${b.photoDataUrl}" class="boss-thumb w-20 h-20 rounded-[14px] object-cover border border-toss-border cursor-pointer shrink-0" alt="문제 사진" />`
+          ? `<img src="${b.photoDataUrl}" data-boss-id="${b.id}" class="boss-thumb w-20 h-20 rounded-[14px] object-cover border border-toss-border cursor-pointer shrink-0" alt="문제 사진" />`
           : `<div class="w-20 h-20 rounded-[14px] bg-indigo-50 flex items-center justify-center text-3xl shrink-0">👾</div>`;
 
         return `
@@ -4176,6 +4305,16 @@
                     : ''
                 }
               </div>
+              ${b.photoDataUrl ? `
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-copy-photo="${b.id}" class="btn-copy-photo btn-press py-2 rounded-[10px] bg-toss-bg text-toss-text text-[12px] font-bold flex items-center justify-center gap-1 hover:bg-toss-border/60">
+                    <span>📋</span><span>사진 복사</span>
+                  </button>
+                  <button type="button" data-download-photo="${b.id}" class="btn-download-photo btn-press py-2 rounded-[10px] bg-toss-bg text-toss-text text-[12px] font-bold flex items-center justify-center gap-1 hover:bg-toss-border/60">
+                    <span>📥</span><span>사진 저장</span>
+                  </button>
+                </div>
+              ` : ''}
               <button data-prompt-boss="${b.id}" class="btn-copy-prompt btn-press w-full py-2 rounded-[10px] bg-indigo-50 text-indigo-600 text-[12px] font-bold">
                 📋 AI 게임 프롬프트 복사
               </button>
@@ -4186,8 +4325,31 @@
 
       listEl.querySelectorAll('.boss-thumb').forEach((img) => {
         img.onclick = () => {
-          document.getElementById('lightbox-img').src = img.src;
-          document.getElementById('modal-lightbox').classList.remove('hidden');
+          const boss = appState.bosses.find((x) => x.id === img.dataset.bossId);
+          openLightbox(img.src, boss ? boss.memo : '', boss ? boss.timestamp : Date.now());
+        };
+      });
+
+      listEl.querySelectorAll('.btn-copy-photo').forEach((btn) => {
+        btn.onclick = async () => {
+          const boss = appState.bosses.find((x) => x.id === btn.dataset.copyPhoto);
+          if (!boss || !boss.photoDataUrl) return;
+          const res = await copyImageToClipboard(boss.photoDataUrl);
+          if (res.ok) {
+            showToast('📋 사진이 복사되었어요! 바로 붙여넣기 하세요');
+          } else {
+            const dlOk = await downloadPhotoDataUrl(boss.photoDataUrl, makePhotoFilename(boss.timestamp));
+            showToast(dlOk ? '이 브라우저는 사진 복사를 막아 바로 저장했어요 📥' : '사진을 크게 열어 길게 눌러 저장해 주세요');
+          }
+        };
+      });
+
+      listEl.querySelectorAll('.btn-download-photo').forEach((btn) => {
+        btn.onclick = async () => {
+          const boss = appState.bosses.find((x) => x.id === btn.dataset.downloadPhoto);
+          if (!boss || !boss.photoDataUrl) return;
+          const ok = await downloadPhotoDataUrl(boss.photoDataUrl, makePhotoFilename(boss.timestamp));
+          showToast(ok ? '📥 문제 사진을 저장했어요!' : '저장에 실패했어요 · 사진을 눌러 크게 본 뒤 저장해 주세요');
         };
       });
 
@@ -4224,9 +4386,10 @@
           const boss = appState.bosses.find((x) => x.id === btn.dataset.promptBoss);
           if (!boss) return;
           const tagStr = (boss.tags || ['공부']).join(', ');
-          const promptText = `아이가 [${tagStr}] 관련해서("${boss.memo}") 막혔어. 아이가 스트레스 없이 재미있게 반복 연습할 수 있는 단일 HTML 미니게임을 기획하고 바로 실행 가능한 코드를 짜줘.`;
+          const photoHint = boss.photoDataUrl ? '첨부한 문제 사진을 보고, ' : '';
+          const promptText = `아이가 [${tagStr}] 관련해서("${boss.memo}") 막혔어. ${photoHint}아이가 스트레스 없이 재미있게 반복 연습할 수 있는 단일 HTML 미니게임을 기획하고 바로 실행 가능한 코드를 짜줘.`;
           if (copyTextToClipboard(promptText)) {
-            showToast('📋 AI 게임 프롬프트가 복사되었어요!');
+            showToast(boss.photoDataUrl ? '📋 프롬프트 복사 완료! 위 사진과 함께 보내보세요' : '📋 AI 게임 프롬프트가 복사되었어요!');
           } else {
             showToast('복사에 실패했어요');
           }
@@ -6041,9 +6204,30 @@
       });
       document.getElementById('btn-add-boss-manual').onclick = () => openCaptureModal('MANUAL');
 
-      // Lightbox Close
+      // Lightbox Close & Actions
       document.getElementById('btn-lightbox-close').onclick = () => {
         document.getElementById('modal-lightbox').classList.add('hidden');
+      };
+      document.getElementById('modal-lightbox').onclick = (e) => {
+        if (e.target.id === 'modal-lightbox') {
+          document.getElementById('modal-lightbox').classList.add('hidden');
+        }
+      };
+      document.getElementById('btn-lightbox-copy').onclick = async () => {
+        const res = await copyImageToClipboard(lightboxState.dataUrl);
+        if (res.ok) {
+          showToast('📋 사진이 복사되었어요! 바로 붙여넣기 하세요');
+        } else {
+          const dlOk = await downloadPhotoDataUrl(lightboxState.dataUrl, lightboxState.filename);
+          showToast(dlOk ? '이 브라우저는 사진 복사를 막아 바로 저장했어요 📥' : '사진을 길게 눌러 저장해 주세요');
+        }
+      };
+      document.getElementById('btn-lightbox-download').onclick = async () => {
+        const ok = await downloadPhotoDataUrl(lightboxState.dataUrl, lightboxState.filename);
+        showToast(ok ? '📥 문제 사진을 저장했어요!' : '저장에 실패했어요 · 사진을 길게 눌러 저장해 주세요');
+      };
+      document.getElementById('btn-lightbox-share').onclick = async () => {
+        await sharePhotoDataUrl(lightboxState.dataUrl, lightboxState.filename, lightboxState.caption);
       };
 
       // Admin Timer Toggle & Duration
